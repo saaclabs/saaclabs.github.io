@@ -3,36 +3,251 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saac Labs</title>
+<title>Saac Labs · Jogos e apps independentes</title>
+<meta name="description" content="Saac Labs: estúdio independente brasileiro de jogos e apps. Conheça o Necro Vanguarda, shmup 3D para Android.">
+<meta property="og:title" content="Saac Labs">
+<meta property="og:description" content="Estúdio independente brasileiro de jogos e apps. Necro Vanguarda: shmup 3D para Android.">
+<meta property="og:image" content="https://saaclabs.github.io/img/hero.webp">
+<link rel="icon" href="favicon.png">
 <style>
-  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 0 auto;
-         padding: 48px 20px 64px; line-height: 1.6; color: #e8ecf1; background: #0b0f16; }
-  h1 { font-size: 2.2rem; letter-spacing: .06em; margin: 0; }
-  .sub { color: #8b96a5; margin-top: 4px; }
-  h2 { font-size: 1.1rem; margin-top: 2.6rem; color: #f2c14e; letter-spacing: .04em; }
-  .jogo { border: 1px solid #263142; border-radius: 10px; padding: 18px 20px; background: #111823; }
-  .jogo h3 { margin: 0 0 6px; }
-  a { color: #6fd3ff; }
-  footer { margin-top: 3rem; color: #6b7685; font-size: .92rem; }
-  footer a { margin-right: 14px; }
+  @font-face { font-family: "Orbitron"; src: url("fonts/Orbitron.ttf") format("truetype"); font-weight: 400 900; font-display: swap; }
+  @font-face { font-family: "Exo 2"; src: url("fonts/Exo2.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+
+  :root {
+    --bg: #05070c; --panel: #0c111a; --line: #1d2736; --text: #e6ebf2; --dim: #8a96a8;
+    --gold: #f4c04e; --gold2: #ffde8a; --cyan: #5fd8ff; --green: #8cff5a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: "Exo 2", system-ui, sans-serif;
+         font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* idioma: o texto em inglês só aparece com <html class="en"> */
+  .en { display: none; }
+  html.en .en { display: revert; }
+  html.en .pt { display: none; }
+
+  /* topo */
+  nav { position: absolute; inset: 0 0 auto 0; z-index: 5; }
+  nav .wrap { display: flex; align-items: center; gap: 28px; height: 76px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-family: Orbitron; font-weight: 800; letter-spacing: .14em;
+           color: var(--text); font-size: 15px; }
+  .brand:hover { text-decoration: none; }
+  .brand svg { width: 34px; height: 34px; }
+  nav .links { margin-left: auto; display: flex; gap: 26px; align-items: center; font-size: 15px; }
+  nav .links a { color: var(--dim); }
+  nav .links a:hover { color: var(--text); text-decoration: none; }
+  .lang { font-family: Orbitron; font-size: 12px; letter-spacing: .1em; border: 1px solid var(--line); border-radius: 20px;
+          padding: 5px 12px; color: var(--text) !important; cursor: pointer; background: rgba(255,255,255,.03); }
+
+  /* abertura */
+  .hero { position: relative; min-height: min(88vh, 780px); display: flex; align-items: center; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; background: url("img/hero.webp") center 40% / cover no-repeat;
+                  filter: saturate(1.15) blur(3px); transform: scale(1.06); }
+  .hero::after { content: ""; position: absolute; inset: 0;
+                 background: radial-gradient(ellipse at 50% 40%, rgba(5,7,12,.25), rgba(5,7,12,.85) 70%),
+                             linear-gradient(to bottom, rgba(5,7,12,.55), rgba(5,7,12,.2) 40%, var(--bg)); }
+  .hero .wrap { position: relative; z-index: 2; text-align: center; padding-top: 60px; }
+  .kicker { font-family: Orbitron; font-size: 13px; letter-spacing: .38em; color: var(--gold2); text-transform: uppercase; }
+  h1 { font-family: Orbitron; font-weight: 900; font-size: clamp(36px, 10.5vw, 112px); letter-spacing: .08em; line-height: 1;
+       margin: 14px 0 18px; color: #fff;
+       text-shadow: 0 0 24px rgba(244,192,78,.45), 0 0 70px rgba(244,192,78,.25); }
+  h1 span { color: var(--gold); }
+  .lead { font-size: clamp(18px, 2.3vw, 22px); color: #cfd7e3; max-width: 640px; margin: 0 auto 34px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; font-family: Orbitron; font-weight: 700; font-size: 14px;
+         letter-spacing: .12em; padding: 15px 28px; border-radius: 6px; color: #120a00; background: var(--gold);
+         box-shadow: 0 0 28px rgba(244,192,78,.35); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+  .btn:hover { text-decoration: none; background: var(--gold2); }
+
+  /* seções */
+  section { padding: 96px 0; }
+  .label { font-family: Orbitron; font-size: 12px; letter-spacing: .34em; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; }
+  h2 { font-family: Orbitron; font-weight: 800; font-size: clamp(28px, 4vw, 42px); letter-spacing: .04em; margin: 0 0 18px; line-height: 1.15; }
+
+  /* jogo */
+  .game { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+  .game-head { display: flex; gap: 18px; align-items: center; margin-bottom: 18px; }
+  .game-head img { width: 84px; height: 84px; border-radius: 20px; box-shadow: 0 0 0 1px var(--line), 0 10px 30px rgba(0,0,0,.5); }
+  .game-head h2 { margin: 0; }
+  .genre { color: var(--dim); font-size: 15px; }
+  .feats { list-style: none; padding: 0; margin: 22px 0 28px; display: grid; gap: 12px; }
+  .feats li { padding-left: 30px; position: relative; color: #d3dae5; }
+  .feats li::before { content: ""; position: absolute; left: 4px; top: .55em; width: 10px; height: 10px; background: var(--green);
+                      transform: rotate(45deg); box-shadow: 0 0 10px var(--green); }
+  .badge { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--line); background: var(--panel);
+           padding: 10px 18px; border-radius: 8px; font-family: Orbitron; font-size: 13px; letter-spacing: .1em; }
+  .badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px var(--gold);
+             animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+
+  /* celulares em leque */
+  .phones { position: relative; height: 620px; }
+  .phone { position: absolute; width: 270px; aspect-ratio: 9/16; border-radius: 26px; overflow: hidden; background: #000;
+           box-shadow: 0 0 0 2px #232d3c, 0 0 0 7px #0b0f16, 0 0 0 8px #232d3c, 0 30px 60px rgba(0,0,0,.7); }
+  .phone img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .phone.a { left: 50%; top: 40px; transform: translateX(-50%); z-index: 3; }
+  .phone.b { left: 50%; top: 80px; transform: translateX(-104%) rotate(-7deg) scale(.86); z-index: 2; filter: brightness(.7); }
+  .phone.c { left: 50%; top: 80px; transform: translateX(4%) rotate(7deg) scale(.86); z-index: 2; filter: brightness(.7); }
+
+  /* faixa de capturas */
+  .strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 64px; }
+  .strip img { width: 100%; aspect-ratio: 9/16; object-fit: cover; border-radius: 12px; border: 1px solid var(--line);
+               transition: transform .25s, border-color .25s; }
+  .strip img:hover { transform: translateY(-6px); border-color: var(--gold); }
+
+  /* sobre */
+  .about { background: linear-gradient(180deg, var(--bg), #0a0f18 30%, var(--bg)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 36px; }
+  .pillar { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 26px; }
+  .pillar h3 { font-family: Orbitron; font-size: 15px; letter-spacing: .08em; margin: 0 0 8px; color: var(--gold2); }
+  .pillar p { margin: 0; color: var(--dim); }
+
+  /* rodapé */
+  footer { padding: 54px 0 64px; color: var(--dim); font-size: 15px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 18px 34px; align-items: center; }
+  footer .brand { font-size: 13px; }
+  footer .sp { flex: 1; }
+
+  @media (max-width: 900px) {
+    .game { grid-template-columns: 1fr; gap: 24px; }
+    .phones { height: 470px; }
+    .phone { width: 210px; }
+    .phone.a { top: 20px; } .phone.b, .phone.c { top: 50px; }
+    .strip { grid-template-columns: repeat(3, 1fr); }
+    .pillars { grid-template-columns: 1fr; }
+    nav .links a:not(.lang) { display: none; }
+    section { padding: 64px 0; }
+    .kicker { letter-spacing: .22em; }
+  }
 </style>
+<script>
+  // escolhe o idioma pelo navegador (ou pela escolha salva)
+  (function () {
+    var s = localStorage.getItem("lang");
+    var en = s ? s === "en" : !/^pt/i.test(navigator.language || "pt");
+    if (en) document.documentElement.classList.add("en");
+  })();
+  function toggleLang() {
+    var en = document.documentElement.classList.toggle("en");
+    document.documentElement.lang = en ? "en" : "pt-BR";
+    localStorage.setItem("lang", en ? "en" : "pt");
+  }
+</script>
 </head>
 <body>
-<h1>SAAC LABS</h1>
-<p class="sub">Jogos e apps independentes feitos no Brasil · Independent games and apps made in Brazil</p>
 
-<h2>JOGOS · GAMES</h2>
-<div class="jogo">
-  <h3>Necro Vanguarda: Shmup 3D</h3>
-  <p>Pilote naves, derrube chefes gigantes e liberte 10 planetas neste shmup 3D para celular.<br>
-  <em>Pilot ships, take down giant bosses and free 10 planets in this 3D mobile shmup.</em></p>
-  <p>Android · em breve na Google Play / coming soon to Google Play</p>
-</div>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="none" stroke="#f4c04e" stroke-width="2.5"/>
+        <polygon points="20,9 30,14.5 30,25.5 20,31 10,25.5 10,14.5" fill="rgba(244,192,78,.16)"/>
+        <path d="M25 15.5 Q20 12 15.5 15 Q13.5 18 18 19.6 L22 20.6 Q26.5 22 24.5 25 Q20 28 15 24.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      SAAC LABS
+    </a>
+    <div class="links">
+      <a href="#jogos"><span class="pt">Jogos</span><span class="en">Games</span></a>
+      <a href="#sobre"><span class="pt">Sobre</span><span class="en">About</span></a>
+      <a href="#contato"><span class="pt">Contato</span><span class="en">Contact</span></a>
+      <a class="lang" onclick="toggleLang()" role="button"><span class="pt">EN</span><span class="en">PT</span></a>
+    </div>
+  </div>
+</nav>
 
-<footer>
-  <a href="privacidade.html">Política de Privacidade · Privacy Policy</a>
-  <a href="termos.html">Termos de Serviço · Terms of Service</a>
-  <br>Contato · Contact: <a href="mailto:saaclabs.contato@gmail.com">saaclabs.contato@gmail.com</a>
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker"><span class="pt">Estúdio independente · Brasil</span><span class="en">Independent studio · Brazil</span></div>
+    <h1>SAAC <span>LABS</span></h1>
+    <p class="lead">
+      <span class="pt">Jogos curtos, intensos e caprichados para o seu celular, e apps que resolvem a vida.</span>
+      <span class="en">Short, intense, handcrafted games for your phone, and apps that make life easier.</span>
+    </p>
+    <a class="btn" href="#jogos"><span class="pt">CONHEÇA NOSSO JOGO</span><span class="en">MEET OUR GAME</span> ↓</a>
+  </div>
+</header>
+
+<section id="jogos">
+  <div class="wrap">
+    <div class="game">
+      <div>
+        <div class="label"><span class="pt">Primeiro lançamento</span><span class="en">First release</span></div>
+        <div class="game-head">
+          <img src="img/necro-icon.webp" alt="Necro Vanguarda">
+          <div>
+            <h2>Necro Vanguarda</h2>
+            <div class="genre"><span class="pt">Shmup 3D · Ação · Android</span><span class="en">3D shmup · Action · Android</span></div>
+          </div>
+        </div>
+        <p class="pt">Pilote naves de combate contra uma frota de máquinas e criaturas que tomou dez planetas. Desvie de chuvas de
+          balas, monte o seu arsenal e derrube chefes gigantes, cada um com seu próprio jeito de lutar.</p>
+        <p class="en">Pilot combat ships against a fleet of machines and creatures that has taken ten planets. Dodge bullet storms,
+          build your arsenal and take down giant bosses, each with its own way to fight.</p>
+        <ul class="feats">
+          <li><span class="pt">10 planetas com chefes gigantes, sub-chefes e guardiões</span><span class="en">10 planets with giant bosses, midbosses and guardians</span></li>
+          <li><span class="pt">Várias naves, cada uma com armas exclusivas e peças para melhorar</span><span class="en">Several ships, each with exclusive weapons and upgradeable parts</span></li>
+          <li><span class="pt">Explore a superfície de cada planeta até o covil do chefe</span><span class="en">Explore each planet's surface all the way to the boss lair</span></li>
+          <li><span class="pt">Três dificuldades e estrelas para quem quer 100%</span><span class="en">Three difficulties and stars for completionists</span></li>
+          <li><span class="pt">Gratuito. Anúncios só quando você escolhe assistir</span><span class="en">Free. Ads only when you choose to watch</span></li>
+        </ul>
+        <div class="badge"><i></i><span class="pt">EM BREVE NA GOOGLE PLAY</span><span class="en">COMING SOON TO GOOGLE PLAY</span></div>
+      </div>
+      <div class="phones" aria-hidden="true">
+        <div class="phone b"><img src="img/catedral.webp" alt=""></div>
+        <div class="phone c"><img src="img/abismo.webp" alt=""></div>
+        <div class="phone a"><img src="img/chefe-dourado.webp" alt=""></div>
+      </div>
+    </div>
+
+    <div class="strip">
+      <img src="img/chefe-dourado.webp" alt="Chefe dourado" loading="lazy">
+      <img src="img/catedral.webp" alt="A Catedral" loading="lazy">
+      <img src="img/abismo.webp" alt="Criaturas do abismo" loading="lazy">
+      <img src="img/hangar.webp" alt="Hangar" loading="lazy">
+      <img src="img/planeta.webp" alt="Superfície do planeta" loading="lazy">
+      <img src="img/bestiario.webp" alt="Bestiário" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="sobre" class="about">
+  <div class="wrap">
+    <div class="label"><span class="pt">Sobre</span><span class="en">About</span></div>
+    <h2><span class="pt">Um laboratório de ideias jogáveis</span><span class="en">A lab of playable ideas</span></h2>
+    <p class="pt" style="max-width:720px;color:#c9d1dc">A Saac Labs é um estúdio independente do Brasil. Fazemos jogos para jogar em
+      qualquer lugar, com cuidado em cada nave, chefe e efeito, e apps simples que fazem bem o que prometem.</p>
+    <p class="en" style="max-width:720px;color:#c9d1dc">Saac Labs is an independent studio from Brazil. We make games to play anywhere,
+      with care put into every ship, boss and effect, and simple apps that do what they promise.</p>
+    <div class="pillars">
+      <div class="pillar">
+        <h3><span class="pt">PARTIDAS CURTAS</span><span class="en">SHORT SESSIONS</span></h3>
+        <p><span class="pt">Diversão de verdade em poucos minutos, no ônibus ou na fila.</span><span class="en">Real fun in a few minutes, on the bus or in line.</span></p>
+      </div>
+      <div class="pillar">
+        <h3><span class="pt">JOGO JUSTO</span><span class="en">FAIR PLAY</span></h3>
+        <p><span class="pt">Sem pagar para vencer. Anúncios só se você quiser uma recompensa.</span><span class="en">No pay-to-win. Ads only if you want a reward.</span></p>
+      </div>
+      <div class="pillar">
+        <h3><span class="pt">SUA PRIVACIDADE</span><span class="en">YOUR PRIVACY</span></h3>
+        <p><span class="pt">Sem cadastro. O seu progresso fica só no seu aparelho.</span><span class="en">No sign-up. Your progress stays on your device.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contato">
+  <div class="wrap">
+    <span class="brand">SAAC LABS</span>
+    <a href="mailto:saaclabs.contato@gmail.com">saaclabs.contato@gmail.com</a>
+    <span class="sp"></span>
+    <a href="privacidade.html"><span class="pt">Política de Privacidade</span><span class="en">Privacy Policy</span></a>
+    <a href="termos.html"><span class="pt">Termos de Serviço</span><span class="en">Terms of Service</span></a>
+    <span>© 2026 Saac Labs</span>
+  </div>
 </footer>
+
 </body>
 </html>
