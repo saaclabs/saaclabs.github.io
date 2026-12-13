@@ -125,15 +125,19 @@
 </style>
 <script>
   // escolhe o idioma pelo navegador (ou pela escolha salva)
+  // (alguns navegadores bloqueiam o localStorage: sem ele, só não lembra a escolha)
   (function () {
-    var s = localStorage.getItem("lang");
-    var en = s ? s === "en" : !/^pt/i.test(navigator.language || "pt");
-    if (en) document.documentElement.classList.add("en");
+    try {
+      var s = null;
+      try { s = localStorage.getItem("lang"); } catch (e) {}
+      var en = s ? s === "en" : !/^pt/i.test(navigator.language || "pt");
+      if (en) document.documentElement.classList.add("en");
+    } catch (e) {}
   })();
   function toggleLang() {
     var en = document.documentElement.classList.toggle("en");
     document.documentElement.lang = en ? "en" : "pt-BR";
-    localStorage.setItem("lang", en ? "en" : "pt");
+    try { localStorage.setItem("lang", en ? "en" : "pt"); } catch (e) {}
   }
 </script>
 </head>
