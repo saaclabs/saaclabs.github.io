@@ -26,8 +26,8 @@
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
   /* idioma: o texto em inglês só aparece com <html class="en"> */
-  .en { display: none; }
-  html.en .en { display: revert; }
+  /* (não usar só ".en": a própria <html class="en"> casava com a regra e a página inteira sumia em inglês) */
+  html:not(.en) .en { display: none; }
   html.en .pt { display: none; }
 
   /* topo */
