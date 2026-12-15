@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saac Labs · Jogos e apps independentes</title>
-<meta name="description" content="Saac Labs: estúdio independente brasileiro de jogos e apps. Conheça o Necro Vanguarda, shmup 3D para Android.">
+<meta name="description" content="Saac Labs: estúdio independente brasileiro de jogos e apps. Conheça o Necro Vanguard, shmup 3D para Android.">
 <meta property="og:title" content="Saac Labs">
-<meta property="og:description" content="Estúdio independente brasileiro de jogos e apps. Necro Vanguarda: shmup 3D para Android.">
+<meta property="og:description" content="Estúdio independente brasileiro de jogos e apps. Necro Vanguard: shmup 3D para Android.">
 <meta property="og:image" content="https://saaclabs.github.io/img/hero.webp">
 <link rel="icon" href="favicon.png">
 <style>
@@ -72,6 +72,8 @@
   .game-head { display: flex; gap: 18px; align-items: center; margin-bottom: 18px; }
   .game-head img { width: 84px; height: 84px; border-radius: 20px; box-shadow: 0 0 0 1px var(--line), 0 10px 30px rgba(0,0,0,.5); }
   .game-head h2 { margin: 0; }
+  .game-head h2.logo img { width: min(340px, 58vw); height: auto; border-radius: 0; box-shadow: none; display: block;
+                           filter: drop-shadow(0 0 18px rgba(120,255,60,.25)); }
   .genre { color: var(--dim); font-size: 15px; }
   .feats { list-style: none; padding: 0; margin: 22px 0 28px; display: grid; gap: 12px; }
   .feats li { padding-left: 30px; position: relative; color: #d3dae5; }
@@ -180,9 +182,9 @@
       <div>
         <div class="label"><span class="pt">Primeiro lançamento</span><span class="en">First release</span></div>
         <div class="game-head">
-          <img src="img/necro-icon.webp" alt="Necro Vanguarda">
+          <img src="img/necro-icon.webp" alt="Necro Vanguard">
           <div>
-            <h2>Necro Vanguarda</h2>
+            <h2 class="logo"><img src="img/necro-logo.webp" alt="Necro Vanguard"></h2>
             <div class="genre"><span class="pt">Shmup 3D · Ação · Android</span><span class="en">3D shmup · Action · Android</span></div>
           </div>
         </div>
@@ -192,27 +194,29 @@
           build your arsenal and take down giant bosses, each with its own way to fight.</p>
         <ul class="feats">
           <li><span class="pt">10 planetas com chefes gigantes, sub-chefes e guardiões</span><span class="en">10 planets with giant bosses, midbosses and guardians</span></li>
-          <li><span class="pt">Várias naves, cada uma com armas exclusivas e peças para melhorar</span><span class="en">Several ships, each with exclusive weapons and upgradeable parts</span></li>
+          <li><span class="pt">7 naves, cada uma com tiro, armas exclusivas e peças para melhorar</span><span class="en">7 ships, each with its own gun, exclusive weapons and upgradeable parts</span></li>
+          <li><span class="pt">Modo Abismo: ondas sem fim e ranking online</span><span class="en">Abyss mode: endless waves and an online ranking</span></li>
           <li><span class="pt">Explore a superfície de cada planeta até o covil do chefe</span><span class="en">Explore each planet's surface all the way to the boss lair</span></li>
           <li><span class="pt">Três dificuldades e estrelas para quem quer 100%</span><span class="en">Three difficulties and stars for completionists</span></li>
+          <li><span class="pt">Progresso salvo na nuvem pelo Google Play Games</span><span class="en">Progress saved to the cloud with Google Play Games</span></li>
           <li><span class="pt">Gratuito. Anúncios só quando você escolhe assistir</span><span class="en">Free. Ads only when you choose to watch</span></li>
         </ul>
         <div class="badge"><i></i><span class="pt">EM BREVE NA GOOGLE PLAY</span><span class="en">COMING SOON TO GOOGLE PLAY</span></div>
       </div>
       <div class="phones" aria-hidden="true">
-        <div class="phone b"><img src="img/catedral.webp" alt=""></div>
-        <div class="phone c"><img src="img/abismo.webp" alt=""></div>
-        <div class="phone a"><img src="img/chefe-dourado.webp" alt=""></div>
+        <div class="phone b"><img src="img/medusas.webp" alt=""></div>
+        <div class="phone c"><img src="img/abismo-ondas.webp" alt=""></div>
+        <div class="phone a"><img src="img/trono.webp" alt=""></div>
       </div>
     </div>
 
     <div class="strip">
-      <img src="img/chefe-dourado.webp" alt="Chefe dourado" loading="lazy">
-      <img src="img/catedral.webp" alt="A Catedral" loading="lazy">
-      <img src="img/abismo.webp" alt="Criaturas do abismo" loading="lazy">
-      <img src="img/hangar.webp" alt="Hangar" loading="lazy">
-      <img src="img/planeta.webp" alt="Superfície do planeta" loading="lazy">
-      <img src="img/bestiario.webp" alt="Bestiário" loading="lazy">
+      <img src="img/trono.webp" alt="O Trono, chefe final" loading="lazy">
+      <img src="img/medusas.webp" alt="Medusas do abismo" loading="lazy">
+      <img src="img/ossario.webp" alt="Ossário, nave de prêmio" loading="lazy">
+      <img src="img/mariposa.webp" alt="Supremo da Mariposa" loading="lazy">
+      <img src="img/planeta-medusas.webp" alt="Superfície do planeta" loading="lazy">
+      <img src="img/hangar-ossario.webp" alt="Hangar" loading="lazy">
     </div>
   </div>
 </section>
