@@ -1,9 +1,6 @@
 {
-  "latest": 91,
-  "name": "1.1",
+  "latest": 89,
+  "name": "1.0",
   "min": 0,
-  "notes": {
-    "pt": ["Seu comandante aparece no poder supremo", "Botões avisam quando a habilidade está pronta", "Apep e serpentes com movimento suave"],
-    "en": ["Your commander appears in the supreme power", "Buttons show when an ability is ready", "Smoother Apep and serpents"]
-  }
+  "notes": {"pt": [], "en": []}
 }
