@@ -1,6 +1,9 @@
 {
-  "latest": 89,
-  "name": "1.0",
+  "latest": 92,
+  "name": "1.2",
   "min": 0,
-  "notes": {"pt": [], "en": []}
+  "notes": {
+    "pt": ["Comandantes com habilidade, nível e nave favorita", "A Vésper evolui e fortalece todas as naves", "Diamantes, loja e a nova tela Preparar"],
+    "en": ["Commanders with abilities, levels and a favorite ship", "Vesper evolves and strengthens every ship", "Diamonds, shop and the new Prepare screen"]
+  }
 }
