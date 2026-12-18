@@ -1,6 +1,17 @@
 {
-  "latest": 89,
-  "name": "1.0",
+  "latest": 100,
+  "name": "1.9",
   "min": 0,
-  "notes": {"pt": [], "en": []}
+  "notes": {
+    "pt": [
+      "Comandantes, diamantes e a loja",
+      "Drones próprios em cada nave, evoluindo por nível",
+      "Skins: o Ceifador chegou"
+    ],
+    "en": [
+      "Commanders, diamonds and the store",
+      "Every ship with its own drones, evolving each level",
+      "Skins: the Grim Reaper has arrived"
+    ]
+  }
 }
