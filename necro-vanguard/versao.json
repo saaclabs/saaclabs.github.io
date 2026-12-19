@@ -1,17 +1,1 @@
-{
-  "latest": 103,
-  "name": "2.2",
-  "min": 0,
-  "notes": {
-    "pt": [
-      "Trilha nova de heavy metal e efeitos sonoros novos",
-      "Chefes maiores, que gritam no golpe especial",
-      "Caixinha de som: troque a faixa e veja as letras"
-    ],
-    "en": [
-      "New heavy metal soundtrack and sound effects",
-      "Bigger bosses that shout on their special attack",
-      "Sound box: switch tracks and see the lyrics"
-    ]
-  }
-}
+{"latest": 104, "name": "2.3", "min": 0, "notes": {"pt": ["Sub-chefes e guardiões com apresentação; Quimeras com nome próprio", "Pulso dorsal com recarga e Arsenal no Abismo", "Música nova para o último confronto e menu mais claro"], "en": ["Mini-bosses and guardians get a grand entrance; Chimeras have their own names", "Dorsal pulse now recharges; Arsenal in Abyss wave prep", "New music for the final showdown and a clearer menu"]}}
