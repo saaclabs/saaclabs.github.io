@@ -1,1 +1,17 @@
-{"latest": 104, "name": "2.3", "min": 0, "notes": {"pt": ["Sub-chefes e guardiões com apresentação; Quimeras com nome próprio", "Pulso dorsal com recarga e Arsenal no Abismo", "Música nova para o último confronto e menu mais claro"], "en": ["Mini-bosses and guardians get a grand entrance; Chimeras have their own names", "Dorsal pulse now recharges; Arsenal in Abyss wave prep", "New music for the final showdown and a clearer menu"]}}
+{
+  "latest": 105,
+  "name": "2.4",
+  "min": 0,
+  "notes": {
+    "pt": [
+      "Ranking novo: líderes em destaque, faixas TOP 10/50/100 e estrelas da campanha",
+      "Pausa e Ajustes redesenhados, com prévia dos controles",
+      "Músicas novas de vitória, derrota e do primeiro planeta"
+    ],
+    "en": [
+      "New leaderboard: top pilots spotlight, TOP 10/50/100 tiers and campaign stars",
+      "Redesigned pause and settings, with a controls preview",
+      "New victory, defeat and first planet music"
+    ]
+  }
+}
