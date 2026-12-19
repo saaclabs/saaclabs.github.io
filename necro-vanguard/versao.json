@@ -1,17 +1,17 @@
 {
-  "latest": 102,
-  "name": "2.1",
+  "latest": 103,
+  "name": "2.2",
   "min": 0,
   "notes": {
     "pt": [
-      "Email com novidades e presentes do Comando",
-      "Novo item: Halo Imortal",
-      "Peças no máximo ficam douradas no hangar"
+      "Trilha nova de heavy metal e efeitos sonoros novos",
+      "Chefes maiores, que gritam no golpe especial",
+      "Caixinha de som: troque a faixa e veja as letras"
     ],
     "en": [
-      "Mail with news and gifts from Command",
-      "New item: Immortal Halo",
-      "Maxed parts turn gold in the hangar"
+      "New heavy metal soundtrack and sound effects",
+      "Bigger bosses that shout on their special attack",
+      "Sound box: switch tracks and see the lyrics"
     ]
   }
 }
