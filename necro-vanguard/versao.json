@@ -1,15 +1,17 @@
 {
-  "latest": 101,
-  "name": "2.0",
+  "latest": 102,
+  "name": "2.1",
   "min": 0,
   "notes": {
     "pt": [
-      "Tela inicial nova, com o planeta e estrelas cadentes",
-      "Os tiros acertam as naves que estão fugindo da tela"
+      "Email com novidades e presentes do Comando",
+      "Novo item: Halo Imortal",
+      "Peças no máximo ficam douradas no hangar"
     ],
     "en": [
-      "New home screen with the planet and shooting stars",
-      "Shots now hit ships that are fleeing off screen"
+      "Mail with news and gifts from Command",
+      "New item: Immortal Halo",
+      "Maxed parts turn gold in the hangar"
     ]
   }
 }
