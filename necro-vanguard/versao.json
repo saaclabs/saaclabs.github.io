@@ -1,17 +1,15 @@
 {
-  "latest": 100,
-  "name": "1.9",
+  "latest": 101,
+  "name": "2.0",
   "min": 0,
   "notes": {
     "pt": [
-      "Comandantes, diamantes e a loja",
-      "Drones próprios em cada nave, evoluindo por nível",
-      "Skins: o Ceifador chegou"
+      "Tela inicial nova, com o planeta e estrelas cadentes",
+      "Os tiros acertam as naves que estão fugindo da tela"
     ],
     "en": [
-      "Commanders, diamonds and the store",
-      "Every ship with its own drones, evolving each level",
-      "Skins: the Grim Reaper has arrived"
+      "New home screen with the planet and shooting stars",
+      "Shots now hit ships that are fleeing off screen"
     ]
   }
 }
