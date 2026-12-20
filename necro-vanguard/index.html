@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NECRO VANGUARD · Shmup 3D grátis para Android</title>
+<meta name="description" content="A última frota contra a Armada dos mortos. 10 planetas, 10 chefes, 7 naves para montar peça por peça e o ranking do Abismo. Grátis no Google Play.">
+<meta name="theme-color" content="#030604">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NECRO VANGUARD · A última frota">
+<meta property="og:description" content="Shmup 3D grátis para Android: 10 planetas, 10 chefes, 7 naves e o ranking do Abismo.">
+<meta property="og:image" content="https://saaclabs.github.io/necro-vanguard/img/og.jpg">
+<meta property="og:url" content="https://saaclabs.github.io/necro-vanguard/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/necro-icon.webp">
+<link rel="preload" as="font" href="../fonts/Orbitron.ttf" type="font/ttf" crossorigin>
+<link rel="preload" as="image" href="img/hero_v.webp" media="(max-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="img/hero_h.webp" media="(min-aspect-ratio: 1/1)">
+<style>
+@font-face { font-family: Orbitron; src: url(../fonts/Orbitron.ttf) format("truetype"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Exo 2"; src: url(../fonts/Exo2.ttf) format("truetype"); font-weight: 100 900; font-display: swap; }
+:root {
+  --g: #85ff52; --g2: #c9ff9e; --gd: #2c6a12; --ink: #061003; --bg: #030604; --bg2: #07100a;
+  --gold: #ffc747; --bone: #dbcca8; --w: #f2eddb; --dim: #9aa38f; --faint: #5b6453; --red: #ff4f4a;
+  --cut: 14px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--w); font: 400 16px/1.55 "Exo 2", system-ui, sans-serif; overflow-x: hidden; }
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+.T { font-family: Orbitron, sans-serif; letter-spacing: .04em; }
+.wrap { width: min(1180px, 100% - 40px); margin: 0 auto; }
+.ch { clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)); }
+.kicker { font: 700 12px Orbitron, sans-serif; letter-spacing: .34em; color: var(--g); text-transform: uppercase; display: flex; align-items: center; gap: 12px; }
+.kicker::before { content: ""; width: 28px; height: 2px; background: var(--g); box-shadow: 0 0 10px var(--g); }
+h2.title { font: 900 clamp(30px, 7.4vw, 60px)/1.02 Orbitron, sans-serif; margin: 12px 0 14px; text-transform: uppercase; letter-spacing: .01em; }
+h2.title em { font-style: normal; color: var(--g); text-shadow: 0 0 24px rgba(133,255,82,.55); }
+.lead { color: var(--dim); font-size: clamp(16px, 2.2vw, 19px); max-width: 640px; margin: 0; }
+section { position: relative; padding: clamp(70px, 11vw, 130px) 0; }
+.reveal { opacity: 0; transform: translateY(34px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
+.reveal.on { opacity: 1; transform: none; }
+
+/* ---------- botões ---------- */
+.btn { --c: var(--g); position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px; text-decoration: none;
+  font: 800 16px Orbitron, sans-serif; letter-spacing: .1em; text-transform: uppercase; padding: 0 30px; height: 62px; cursor: pointer; border: 0;
+  color: var(--ink); background: linear-gradient(180deg, #b6ff8c, var(--g) 45%, #5ed12f); overflow: hidden; transition: transform .2s, filter .2s; }
+.btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.btn:active { transform: translateY(1px); }
+.btn::after { content: ""; position: absolute; inset: 0 auto 0 -80px; width: 60px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.75), transparent); transform: skewX(-20deg); animation: shine 3.4s ease-in-out infinite; }
+@keyframes shine { 0%, 55% { left: -90px } 85%, 100% { left: 110% } }
+.btn .gp { width: 26px; height: 26px; flex: none; }
+.btn small { display: block; font: 700 10px "Exo 2", sans-serif; letter-spacing: .18em; opacity: .75; margin-bottom: 3px; }
+.btn .lbl { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.1; }
+.btn.ghost { color: var(--g); background: rgba(133,255,82,.06); box-shadow: inset 0 0 0 2px rgba(133,255,82,.55); }
+.btn.ghost::after { display: none; }
+.glowbox { filter: drop-shadow(0 0 22px rgba(133,255,82,.45)); }
+
+/* ---------- barra do topo ---------- */
+.top { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; gap: 14px; padding: 12px 18px; padding-top: max(12px, env(safe-area-inset-top));
+  transition: background .3s, box-shadow .3s; }
+.top.solid { background: rgba(3,6,4,.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(133,255,82,.18); }
+.top .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 800 13px Orbitron, sans-serif; letter-spacing: .2em; }
+.top .brand img { width: 34px; height: 34px; border-radius: 8px; box-shadow: 0 0 0 1px rgba(133,255,82,.5); }
+.top .sp { flex: 1; }
+.lang { display: flex; font: 700 12px Orbitron, sans-serif; letter-spacing: .12em; box-shadow: inset 0 0 0 1px rgba(133,255,82,.4); }
+.lang button { all: unset; cursor: pointer; padding: 8px 10px; color: var(--dim); }
+.lang button.on { background: var(--g); color: var(--ink); }
+.top .mini { height: 40px; padding: 0 16px; font-size: 12px; opacity: 0; pointer-events: none; transform: translateY(-6px); transition: .3s; --cut: 9px; }
+.top.solid .mini { opacity: 1; pointer-events: auto; transform: none; }
+@media (max-width: 520px) { .top .brand span { display: none; } }
+
+/* ---------- topo (hero) ---------- */
+.hero { min-height: 100svh; padding: 0; display: grid; place-items: end center; overflow: hidden; isolation: isolate; }
+.hero .bg { position: absolute; inset: -12% -3% -3%; z-index: -3; background: url(img/hero_v.webp) center top / cover no-repeat; transform-origin: 50% 30%; animation: kb 26s ease-in-out infinite alternate; will-change: transform; }
+@media (min-aspect-ratio: 1/1) { .hero .bg { inset: -4%; background-image: url(img/hero_h.webp); background-position: center 40%; transform-origin: 50% 50%; } }
+@keyframes kb { from { transform: scale(1.02) } to { transform: scale(1.1) translateY(-1%) } }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -2;
+  background: radial-gradient(ellipse at 50% 30%, transparent 30%, rgba(3,6,4,.55) 70%), linear-gradient(180deg, rgba(3,6,4,.55) 0%, transparent 22%, transparent 42%, rgba(3,6,4,.88) 72%, var(--bg) 96%); }
+#fx { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.hero .in { width: min(760px, 100% - 36px); text-align: center; padding-bottom: max(48px, 8svh); }
+.hero .logo { width: min(540px, 84vw); margin: 0 auto -6px; filter: drop-shadow(0 0 30px rgba(133,255,82,.35)) drop-shadow(0 6px 18px #000); animation: rise 1.4s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px) scale(.94) } }
+.hero h1, .hero .sub, .hero .ctas, .hero .chips { animation: rise 1.1s cubic-bezier(.2,.8,.2,1) both; }
+.hero h1 { animation-delay: .35s } .hero .sub { animation-delay: .5s } .hero .ctas { animation-delay: .65s } .hero .chips { animation-delay: .8s }
+.hero h1 { font: 800 clamp(15px, 3.6vw, 22px)/1.3 Orbitron, sans-serif; letter-spacing: .22em; text-transform: uppercase; margin: 18px 0 8px; text-shadow: 0 2px 14px #000; }
+.hero h1 b { color: var(--g); font-weight: 800; }
+.hero p.sub { color: var(--bone); margin: 0 auto 26px; max-width: 520px; text-shadow: 0 2px 10px #000; }
+.ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+@media (max-width: 600px) {
+  .hero .logo { width: 74vw; }
+  .hero h1 { margin-top: 10px; }
+  .hero p.sub { font-size: 15px; margin-bottom: 20px; }
+  .ctas { gap: 10px; }
+  .ctas .btn.ghost { height: 46px; font-size: 13px; }
+  .hero .chips { display: none; }
+  .hero .in { padding-bottom: max(40px, 6svh); }
+}
+.chips { display: flex; justify-content: center; gap: 8px 18px; flex-wrap: wrap; margin-top: 26px; font: 700 12px Orbitron, sans-serif; letter-spacing: .16em; color: var(--bone); text-transform: uppercase; }
+.chips span { display: inline-flex; align-items: center; gap: 8px; }
+.chips span::before { content: ""; width: 7px; height: 7px; background: var(--g); transform: rotate(45deg); box-shadow: 0 0 8px var(--g); }
+.scroll { position: absolute; bottom: 14px; left: 50%; width: 22px; height: 36px; margin-left: -11px; border: 2px solid rgba(133,255,82,.5); border-radius: 12px; }
+.scroll::after { content: ""; position: absolute; left: 50%; top: 7px; width: 4px; height: 8px; margin-left: -2px; background: var(--g); border-radius: 2px; animation: sc 1.8s infinite; }
+@media (max-height: 780px) { .scroll { display: none; } }
+@keyframes sc { 0% { transform: translateY(0); opacity: 1 } 80% { transform: translateY(12px); opacity: 0 } 100% { opacity: 0 } }
+
+/* ---------- faixa de alerta ---------- */
+.ticker { position: relative; overflow: hidden; background: var(--g); color: var(--ink); font: 900 14px Orbitron, sans-serif; letter-spacing: .3em; text-transform: uppercase; padding: 12px 0; transform: rotate(-2deg) scale(1.06); margin: -10px 0 10px; box-shadow: 0 0 40px rgba(133,255,82,.35); z-index: 2; }
+.ticker .row { display: flex; gap: 40px; width: max-content; animation: tick 28s linear infinite; }
+.ticker .row span::after { content: "✦"; margin-left: 40px; }
+@keyframes tick { to { transform: translateX(-50%) } }
+
+/* ---------- trailer ---------- */
+.trailer .grid { display: grid; gap: 50px; align-items: center; }
+@media (min-width: 900px) { .trailer .grid { grid-template-columns: 1fr auto; } }
+.phone { position: relative; width: min(330px, 78vw); aspect-ratio: 9/19.5; margin: 0 auto; border-radius: 44px; padding: 12px; background: linear-gradient(145deg, #1b2418, #070a06);
+  box-shadow: 0 0 0 2px rgba(133,255,82,.35), 0 30px 80px rgba(0,0,0,.8), 0 0 90px rgba(133,255,82,.18); }
+.phone::before { content: ""; position: absolute; top: 22px; left: 50%; width: 80px; height: 22px; margin-left: -40px; border-radius: 14px; background: #000; z-index: 2; }
+.phone video { width: 100%; height: 100%; object-fit: cover; border-radius: 34px; background: #000; }
+.phone .snd { position: absolute; right: 24px; bottom: 26px; z-index: 3; width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer; background: rgba(3,6,4,.75); box-shadow: inset 0 0 0 2px var(--g); color: var(--g); display: grid; place-items: center; }
+.phone .snd svg { width: 22px; height: 22px; }
+.phone .halo { position: absolute; inset: -40px; z-index: -1; background: radial-gradient(circle, rgba(133,255,82,.25), transparent 65%); filter: blur(10px); }
+.facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 30px; max-width: 560px; }
+.fact { padding: 18px 18px 16px; background: linear-gradient(180deg, rgba(133,255,82,.08), rgba(133,255,82,.02)); box-shadow: inset 0 0 0 1px rgba(133,255,82,.25); --cut: 12px; }
+.fact b { display: block; font: 900 clamp(30px, 6vw, 42px)/1 Orbitron, sans-serif; color: var(--g); text-shadow: 0 0 20px rgba(133,255,82,.4); }
+.fact span { font: 700 11px Orbitron, sans-serif; letter-spacing: .18em; color: var(--bone); text-transform: uppercase; }
+
+/* ---------- naves ---------- */
+.fleet { background: radial-gradient(ellipse at 50% 0%, rgba(133,255,82,.07), transparent 60%); }
+.rail { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 34px 20px 26px; margin: 0 -20px; scrollbar-width: none; }
+.rail::-webkit-scrollbar { display: none; }
+@media (min-width: 1220px) { .rail { padding-left: calc((100vw - 1180px) / 2); padding-right: calc((100vw - 1180px) / 2); margin: 0 calc((1180px - 100vw) / 2); } }
+.ship { --c: var(--g); position: relative; flex: none; width: min(300px, 74vw); aspect-ratio: 9/15; scroll-snap-align: center; cursor: pointer; border: 0; padding: 0; background: #000; color: var(--w); text-align: left;
+  --cut: 18px; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.ship:hover { transform: translateY(-8px); }
+.ship .frame { position: absolute; inset: 0; background: linear-gradient(160deg, var(--c), transparent 40%, transparent 60%, var(--c)); opacity: .9; }
+.ship .art { position: absolute; inset: 2px; overflow: hidden; background: #000; }
+.ship img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.ship:hover img { transform: scale(1.06); }
+.ship .art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(0,0,0,.9) 88%); }
+.ship .txt { position: absolute; left: 18px; right: 18px; bottom: 18px; z-index: 2; }
+.ship .nm { font: 900 26px Orbitron, sans-serif; letter-spacing: .04em; color: #fff; text-shadow: 0 0 18px var(--c), 0 2px 8px #000; text-transform: uppercase; }
+.ship .tg { color: var(--bone); font-size: 14px; }
+.ship .art::after, .boss::after { z-index: 1; }
+/* cartões com vídeo: prévia muda + botão de play grande */
+.vcard .pv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s; z-index: 0; pointer-events: none; }
+.vcard.live .pv { opacity: 1; }
+.bigplay { position: absolute; left: 50%; top: 44%; z-index: 3; width: 78px; height: 78px; margin: -39px 0 0 -39px; border-radius: 50%; display: grid; place-items: center; color: #fff;
+  background: radial-gradient(circle, rgba(0,0,0,.25), rgba(0,0,0,.6)); box-shadow: inset 0 0 0 2px var(--c), 0 0 34px var(--c), 0 0 0 6px rgba(0,0,0,.25);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .5s; }
+.bigplay svg { width: 30px; height: 30px; margin-left: 5px; filter: drop-shadow(0 0 8px var(--c)); }
+.bigplay::before, .bigplay::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 2px var(--c); animation: ring 2.4s ease-out infinite; }
+.bigplay::after { animation-delay: 1.2s; }
+@keyframes ring { from { transform: scale(1); opacity: .9 } to { transform: scale(1.8); opacity: 0 } }
+.vcard:hover .bigplay { transform: scale(1.14); }
+.vcard.live .bigplay { transform: scale(.82); opacity: .9; }
+.vcard.live:hover .bigplay { transform: scale(1); }
+.vbadge { position: absolute; top: 14px; right: 14px; z-index: 3; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px 6px 8px; border-radius: 99px;
+  font: 800 11px Orbitron, sans-serif; letter-spacing: .12em; color: #050805; background: var(--c); box-shadow: 0 0 16px var(--c); }
+.vbadge svg { width: 11px; height: 11px; }
+.vbadge i { font-style: normal; opacity: .7; font-weight: 700; }
+.vcard.live .vbadge b { display: none; }
+.vbadge .eq { display: none; gap: 2px; align-items: flex-end; height: 11px; }
+.vbadge .eq span { width: 3px; background: currentColor; animation: eq .8s ease-in-out infinite alternate; }
+.vbadge .eq span:nth-child(2) { animation-delay: .25s } .vbadge .eq span:nth-child(3) { animation-delay: .5s }
+@keyframes eq { from { height: 3px } to { height: 11px } }
+.vcard.live .vbadge .eq { display: inline-flex; }
+.vcard.live .vbadge svg { display: none; }
+.boss .bigplay { width: 60px; height: 60px; margin: -30px 0 0 -30px; top: 42%; }
+.boss .bigplay svg { width: 24px; height: 24px; }
+.boss .vbadge { right: 10px; top: 10px; font-size: 9px; padding: 5px 8px 5px 7px; }
+.ship .vbadge { top: 14px; right: 14px; }
+.ship .no { position: absolute; top: 18px; left: 18px; z-index: 2; font: 800 11px Orbitron, sans-serif; letter-spacing: .2em; color: var(--c); }
+.railnav { display: flex; gap: 10px; justify-content: flex-end; }
+.railnav button { all: unset; cursor: pointer; width: 46px; height: 46px; display: grid; place-items: center; color: var(--g); box-shadow: inset 0 0 0 2px rgba(133,255,82,.45); --cut: 10px; }
+.railnav button:hover { background: rgba(133,255,82,.1); }
+.fleethead { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+@media (max-width: 700px) { .railnav { display: none; } }
+
+/* ---------- Vésper ---------- */
+.vesper .grid { display: grid; gap: 40px; align-items: center; }
+@media (min-width: 900px) { .vesper .grid { grid-template-columns: 1.05fr 1fr; } }
+.vesper .pic { position: relative; max-width: 470px; margin: 0 auto; }
+.vesper .pic img { width: 100%; --cut: 22px; }
+.vesper .pic img { height: auto; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 10%; }
+@media (max-width: 899px) { .vesper .pic { max-width: 380px; } }
+.vesper .pic::before { content: ""; position: absolute; inset: 8% -6% -4%; background: radial-gradient(circle at 50% 45%, rgba(133,255,82,.38), transparent 62%); filter: blur(20px); z-index: -1; animation: pulse 4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .55 } }
+.quote { position: relative; margin: 26px 0 0; padding: 22px 24px 22px 28px; background: rgba(133,255,82,.06); box-shadow: inset 3px 0 0 var(--g); font-size: clamp(17px, 2.4vw, 21px); font-style: italic; color: var(--w); }
+.quote cite { display: block; margin-top: 10px; font: 700 11px Orbitron, sans-serif; letter-spacing: .24em; color: var(--g); font-style: normal; }
+.typing::after { content: "▍"; color: var(--g); animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0 } }
+
+/* ---------- chefes ---------- */
+.bosses { background: linear-gradient(180deg, var(--bg), #0b0303 40%, var(--bg)); }
+.bgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 34px; }
+@media (min-width: 900px) { .bgrid { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
+.boss { --c: var(--red); position: relative; aspect-ratio: 9/14; overflow: hidden; cursor: pointer; border: 0; padding: 0; background: #000; color: #fff; text-align: left; --cut: 14px; }
+.boss img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s, filter .7s; }
+.boss:hover img { transform: scale(1.07); }
+.boss::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,.92)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.boss .t { position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 2; }
+.boss .n { font: 900 clamp(14px, 3.4vw, 19px)/1.1 Orbitron, sans-serif; text-transform: uppercase; text-shadow: 0 0 14px var(--c), 0 2px 6px #000; }
+.boss .p { font: 600 12px "Exo 2", sans-serif; color: var(--bone); }
+.boss .k { display: inline-block; margin-bottom: 6px; font: 800 9px Orbitron, sans-serif; letter-spacing: .2em; padding: 4px 7px; background: rgba(0,0,0,.6); box-shadow: inset 0 0 0 1px var(--c); color: #fff; text-transform: uppercase; }
+.boss.locked { cursor: default; }
+.boss.locked img { filter: blur(14px) brightness(.35) saturate(.4); transform: scale(1.2); }
+.boss.locked .lock { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; text-align: center; padding: 14px; }
+.boss.locked .lock b { display: block; font: 900 clamp(32px, 7vw, 54px) Orbitron, sans-serif; color: var(--red); text-shadow: 0 0 26px rgba(255,79,74,.8); }
+.boss.locked .lock span { font: 700 11px Orbitron, sans-serif; letter-spacing: .2em; color: var(--bone); text-transform: uppercase; }
+
+/* ---------- recursos ---------- */
+.feats { display: grid; gap: 14px; margin-top: 34px; }
+@media (min-width: 700px) { .feats { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .feats { grid-template-columns: repeat(3, 1fr); } }
+.feat { position: relative; padding: 26px 24px 24px; background: linear-gradient(160deg, rgba(133,255,82,.08), rgba(3,6,4,.4) 60%); box-shadow: inset 0 0 0 1px rgba(133,255,82,.22); --cut: 16px; overflow: hidden; }
+.feat::before { content: ""; position: absolute; right: -40px; top: -40px; width: 120px; height: 120px; background: radial-gradient(circle, rgba(133,255,82,.18), transparent 70%); }
+.feat .ic { width: 52px; height: 52px; display: grid; place-items: center; color: var(--g); background: rgba(133,255,82,.1); box-shadow: inset 0 0 0 1px rgba(133,255,82,.5); --cut: 10px; margin-bottom: 16px; }
+.feat .ic svg { width: 28px; height: 28px; }
+.feat h3 { margin: 0 0 6px; font: 800 17px Orbitron, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+.feat p { margin: 0; color: var(--dim); font-size: 15px; }
+.feat.hot { box-shadow: inset 0 0 0 1px rgba(255,199,71,.5); background: linear-gradient(160deg, rgba(255,199,71,.12), rgba(3,6,4,.4) 60%); }
+.feat.hot .ic { color: var(--gold); background: rgba(255,199,71,.1); box-shadow: inset 0 0 0 1px rgba(255,199,71,.55); }
+
+/* ---------- capturas ---------- */
+.shots .rail { padding-top: 26px; }
+.shot { flex: none; width: min(230px, 56vw); aspect-ratio: 9/16; scroll-snap-align: center; border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 2px rgba(133,255,82,.3), 0 20px 50px rgba(0,0,0,.6); background: #000; }
+.shot img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- chamada final ---------- */
+.final { text-align: center; overflow: hidden; isolation: isolate; padding: clamp(90px, 14vw, 170px) 0; }
+.final .bg { position: absolute; inset: 0; z-index: -2; background: url(img/hero_h.webp) center / cover; opacity: .55; transform: scale(1.1); }
+.final::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at center, rgba(3,6,4,.35), var(--bg) 78%), linear-gradient(180deg, var(--bg), transparent 30%, transparent 70%, var(--bg)); }
+.final h2.title { font-size: clamp(34px, 9vw, 76px); }
+.final .lead { margin: 0 auto 30px; }
+.qr { display: none; margin: 34px auto 0; align-items: center; gap: 16px; justify-content: center; color: var(--dim); font-size: 14px; text-align: left; }
+.qr img { width: 112px; height: 112px; background: #fff; padding: 8px; --cut: 10px; }
+@media (min-width: 900px) and (hover: hover) { .qr { display: flex; } }
+
+/* ---------- rodapé ---------- */
+footer { padding: 40px 0 calc(40px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(133,255,82,.15); color: var(--faint); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; justify-content: space-between; }
+footer nav { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+footer a { text-decoration: none; color: var(--dim); }
+footer a:hover { color: var(--g); }
+
+/* ---------- botão fixo (celular) ---------- */
+.dock { position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 40; display: none; }
+.dock .btn { width: 100%; height: 56px; font-size: 14px; padding: 0 16px; }
+@media (max-width: 700px) { .dock { display: block; transform: translateY(140%); transition: transform .4s cubic-bezier(.2,.8,.2,1); } .dock.on { transform: none; } }
+
+/* ---------- player ---------- */
+dialog.player { padding: 0; border: 0; background: transparent; max-width: none; max-height: none; width: 100%; height: 100%; }
+dialog.player::backdrop { background: rgba(0,0,0,.92); backdrop-filter: blur(6px); }
+dialog.player .box { position: fixed; inset: 0; display: grid; place-items: center; padding: 60px 14px 20px; }
+dialog.player video { max-height: calc(100svh - 90px); max-width: 100%; aspect-ratio: 9/16; border-radius: 18px; box-shadow: 0 0 0 2px rgba(133,255,82,.4), 0 0 80px rgba(133,255,82,.25); background: #000; }
+dialog.player .x { position: fixed; top: max(14px, env(safe-area-inset-top)); right: 14px; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(133,255,82,.14); color: var(--g); font: 700 22px Orbitron; cursor: pointer; box-shadow: inset 0 0 0 2px var(--g); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="brand" href="#"><img src="img/necro-icon.webp" alt=""><span>NECRO VANGUARD</span></a>
+  <div class="sp"></div>
+  <div class="lang" role="group" aria-label="Idioma / Language"><button data-lang="pt">PT</button><button data-lang="en">EN</button></div>
+  <a class="btn mini ch store" href="#" data-i18n="get_short">Baixar</a>
+</header>
+
+<!-- TOPO -->
+<section class="hero">
+  <div class="bg"></div>
+  <canvas id="fx"></canvas>
+  <div class="in">
+    <img class="logo" src="img/necro-logo.webp" alt="NECRO VANGUARD" width="900" height="453">
+    <h1 data-i18n-html="tagline">A última frota contra a <b>Armada dos mortos</b></h1>
+    <p class="sub" data-i18n="sub">Um shmup 3D com chefes colossais, naves montadas peça por peça e um ranking que nunca acaba. Grátis para Android.</p>
+    <div class="ctas">
+      <a class="btn ch store glowbox" href="#">
+        <svg class="gp" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5v17l14-8.5z"/></svg>
+        <span class="lbl"><small data-i18n="get_small">Baixe grátis no</small><span>Google Play</span></span>
+      </a>
+      <a class="btn ghost ch" href="#trailer">
+        <svg class="gp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8l6 4-6 4z"/></svg>
+        <span data-i18n="watch">Ver trailer</span>
+      </a>
+    </div>
+    <div class="chips"><span data-i18n="c1">10 planetas</span><span data-i18n="c2">10 chefes</span><span data-i18n="c3">7 naves</span></div>
+  </div>
+  <div class="scroll" aria-hidden="true"></div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="row" id="tickrow"></div></div>
+
+<!-- TRAILER -->
+<section class="trailer" id="trailer">
+  <div class="wrap grid">
+    <div class="reveal">
+      <div class="kicker" data-i18n="k_trailer">Trailer oficial</div>
+      <h2 class="title" data-i18n-html="h_trailer">Puro caos em <em>60 fps</em></h2>
+      <p class="lead" data-i18n="p_trailer">Telas tomadas por tiros, chefes do tamanho de catedrais e uma trilha de heavy metal original. Tudo isso na palma da mão.</p>
+      <div class="facts">
+        <div class="fact ch"><b data-count="10">10</b><span data-i18n="f1">planetas</span></div>
+        <div class="fact ch"><b data-count="10">10</b><span data-i18n="f2">chefes colossais</span></div>
+        <div class="fact ch"><b data-count="139">139</b><span data-i18n="f3">criaturas no bestiário</span></div>
+        <div class="fact ch"><b data-count="100">100</b><span data-i18n="f4">ondas no Abismo</span></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="phone">
+        <div class="halo"></div>
+        <video id="tv" muted loop playsinline preload="metadata" poster="img/trailer_poster.webp"></video>
+        <button class="snd" id="snd" aria-label="Som"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="sndx" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NAVES -->
+<section class="fleet" id="naves">
+  <div class="wrap fleethead reveal">
+    <div>
+      <div class="kicker" data-i18n="k_fleet">A frota</div>
+      <h2 class="title" data-i18n-html="h_fleet">Escolha a sua <em>nave</em></h2>
+      <p class="lead" data-i18n="p_fleet">Sete naves, sete pilotos, sete jeitos de lutar. Monte cada uma peça por peça e toque para ver em ação.</p>
+    </div>
+    <div class="railnav"><button class="ch" data-dir="-1" aria-label="Anterior">◀</button><button class="ch" data-dir="1" aria-label="Próxima">▶</button></div>
+  </div>
+  <div class="rail" id="ships"></div>
+</section>
+
+<!-- VÉSPER -->
+<section class="vesper">
+  <div class="wrap grid">
+    <div class="pic reveal"><img class="ch" src="img/vesper_hero.webp" alt="Vésper" loading="lazy" width="820" height="1457"></div>
+    <div class="reveal">
+      <div class="kicker" data-i18n="k_vesper">Sua copiloto</div>
+      <h2 class="title" data-i18n-html="h_vesper">Conheça a <em>Vésper</em></h2>
+      <p class="lead" data-i18n="p_vesper">A inteligência da sua nave fala com você durante a batalha: avisa do perigo, comemora cada vitória e guia você pela campanha, em português ou inglês.</p>
+      <blockquote class="quote"><span id="vq" class="typing"></span><cite>VÉSPER</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- CHEFES -->
+<section class="bosses" id="chefes">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker" style="color:var(--red)" data-i18n="k_boss">Os guardiões</div>
+      <h2 class="title" data-i18n-html="h_boss">Dez chefes. <em style="color:var(--red);text-shadow:0 0 24px rgba(255,79,74,.6)">Nenhuma piedade.</em></h2>
+      <p class="lead" data-i18n="p_boss">Cada planeta termina num duelo contra um colosso com peças para destruir, fúria e golpe especial. Toque para ver.</p>
+    </div>
+    <div class="bgrid" id="bossgrid"></div>
+  </div>
+</section>
+
+<!-- RECURSOS -->
+<section class="features">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker" data-i18n="k_feat">Por que jogar</div>
+      <h2 class="title" data-i18n-html="h_feat">Feito para <em>quem ama</em> arcade</h2>
+    </div>
+    <div class="feats" id="feats"></div>
+  </div>
+</section>
+
+<!-- CAPTURAS -->
+<section class="shots">
+  <div class="wrap reveal">
+    <div class="kicker" data-i18n="k_shots">Direto do jogo</div>
+    <h2 class="title" data-i18n-html="h_shots">Veja por <em>dentro</em></h2>
+  </div>
+  <div class="rail" id="shotrail"></div>
+</section>
+
+<!-- CHAMADA FINAL -->
+<section class="final">
+  <div class="bg"></div>
+  <div class="wrap reveal">
+    <div class="kicker" style="justify-content:center" data-i18n="k_final">Grátis no Android</div>
+    <h2 class="title" data-i18n-html="h_final">A frota precisa <em>de você</em></h2>
+    <p class="lead" data-i18n="p_final">Baixe agora, monte a sua nave e leve a Vanguarda até o coração da Armada.</p>
+    <a class="btn ch store glowbox" href="#">
+      <svg class="gp" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5v17l14-8.5z"/></svg>
+      <span class="lbl"><small data-i18n="get_small">Baixe grátis no</small><span>Google Play</span></span>
+    </a>
+    <div class="qr"><img class="ch" src="img/qr_play.svg" alt="QR code Google Play"><span data-i18n-html="qr">Aponte a câmera do celular<br>para baixar direto</span></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="yr">2026</span> <a href="../">Saac Labs</a> · <span data-i18n="made">Jogos independentes feitos no Brasil</span></div>
+    <nav>
+      <a href="../privacidade.html" data-i18n="privacy">Privacidade</a>
+      <a href="../termos.html" data-i18n="terms">Termos</a>
+      <a href="../excluir-dados.html" data-i18n="delete">Excluir dados</a>
+      <a href="mailto:saaclabs.contato@gmail.com" data-i18n="contact">Contato</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="dock" id="dock"><a class="btn ch store" href="#"><svg class="gp" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5v17l14-8.5z"/></svg><span data-i18n="get_dock">Baixar grátis</span></a></div>
+
+<dialog class="player" id="player"><div class="box"><video id="pv" controls playsinline></video></div><button class="x" id="px" aria-label="Fechar">✕</button></dialog>
+
+<script>
+// ---------------------------------------------------------------- textos (pt / en)
+const T = {
+  pt: {
+    get_short: "Baixar", get_small: "Baixe grátis no", get_dock: "Baixar grátis · Google Play", watch: "Ver trailer",
+    tagline: "A última frota contra a <b>Armada dos mortos</b>",
+    sub: "Um shmup 3D com chefes colossais, naves montadas peça por peça e um ranking que nunca acaba. Grátis para Android.",
+    c1: "10 planetas", c2: "10 chefes", c3: "7 naves",
+    ticker: ["Shmup 3D grátis", "10 planetas", "10 chefes colossais", "7 naves", "Ranking do Abismo", "Trilha heavy metal", "Sem anúncios forçados"],
+    k_trailer: "Trailer oficial", h_trailer: "Puro caos em <em>60 fps</em>",
+    p_trailer: "Telas tomadas por tiros, chefes do tamanho de catedrais e uma trilha de heavy metal original. Tudo isso na palma da mão.",
+    f1: "planetas", f2: "chefes colossais", f3: "criaturas no bestiário", f4: "ondas no Abismo",
+    k_fleet: "A frota", h_fleet: "Escolha a sua <em>nave</em>",
+    p_fleet: "Sete naves, sete pilotos, sete jeitos de lutar. Monte cada uma peça por peça e toque para ver em ação.",
+    k_vesper: "Sua copiloto", h_vesper: "Conheça a <em>Vésper</em>",
+    p_vesper: "A inteligência da sua nave fala com você durante a batalha: avisa do perigo, comemora cada vitória e guia você pela campanha, em português ou inglês.",
+    vq: "Piloto, a frota de Halcyon caiu. Só restamos nós. Ligue os motores: a Armada não vai esperar.",
+    k_boss: "Os guardiões", h_boss: "Dez chefes. <em style=\"color:var(--red);text-shadow:0 0 24px rgba(255,79,74,.6)\">Nenhuma piedade.</em>",
+    p_boss: "Cada planeta termina num duelo contra um colosso com peças para destruir, fúria e golpe especial. Toque para ver.",
+    boss_k: "Chefe", locked_n: "+4", locked_t: "chefes esperam no escuro",
+    k_feat: "Por que jogar", h_feat: "Feito para <em>quem ama</em> arcade",
+    k_shots: "Direto do jogo", h_shots: "Veja por <em>dentro</em>",
+    k_final: "Grátis no Android", h_final: "A frota precisa <em>de você</em>",
+    p_final: "Baixe agora, monte a sua nave e leve a Vanguarda até o coração da Armada.",
+    qr: "Aponte a câmera do celular<br>para baixar direto",
+    made: "Jogos independentes feitos no Brasil", privacy: "Privacidade", terms: "Termos", delete: "Excluir dados", contact: "Contato",
+    feats: [
+      ["skull", "Modo Abismo", "100 ondas, um ranking mundial e pódio para os lendários. Você só cai quando alguém passa.", true],
+      ["wrench", "Monte e evolua", "Peça por peça, cor por cor: cada nave muda de forma e de força conforme você evolui."],
+      ["bolt", "Poder supremo", "Cada nave tem armas exclusivas e um golpe supremo que limpa a tela inteira."],
+      ["flame", "Três dificuldades", "Patrulha para aprender, Incursão para suar, Extermínio para os lendários. 150 estrelas para caçar."],
+      ["music", "Heavy metal original", "Trilha própria para cada planeta e cada chefe, com gritos no golpe especial."],
+      ["gift", "Sem anúncios forçados", "Nada interrompe a partida. Anúncio só se você quiser uma recompensa."]
+    ],
+    ships: [
+      ["vanguarda", "Vanguarda", "A nave que começa tudo", "#85ff52"],
+      ["ceifadora", "Ceifadora", "A nave mais rápida da frota", "#5cf2ff"],
+      ["bastiao", "Bastião", "A fortaleza da frota", "#ffb347"],
+      ["mariposa", "Mariposa", "Ela nunca luta sozinha", "#ff6fd8"],
+      ["ossario", "Ossário", "O esqueleto que voa", "#6fd3ff"],
+      ["serpe", "Serpe", "O dragão da frota", "#ff7a3d"],
+      ["usurpadora", "Usurpadora", "A rainha de cristal", "#c78bff"]
+    ],
+    bosses: [["O Coveiro", "Cemitério de Halcyon", "#7cff4f"], ["O Véu", "Frota Fantasma", "#4fffd8"], ["Guindaste-Mãe", "Estaleiro Abandonado", "#ffb34f"],
+      ["Medusa-Rainha", "Abismo das Medusas", "#c77dff"], ["A Catedral Viva", "Noite Eterna", "#9fa8ff"], ["Apep", "Necrópole Dourada", "#ffc94f"]],
+    trailer: "video/trailer_pt.mp4", shot: "shot_", hl: "pt_BR"
+  },
+  en: {
+    get_short: "Get it", get_small: "Get it free on", get_dock: "Get it free · Google Play", watch: "Watch trailer",
+    tagline: "The last fleet against the <b>Armada of the dead</b>",
+    sub: "A 3D shmup with colossal bosses, ships you build piece by piece and a leaderboard that never ends. Free on Android.",
+    c1: "10 planets", c2: "10 bosses", c3: "7 ships",
+    ticker: ["Free 3D shmup", "10 planets", "10 colossal bosses", "7 ships", "Abyss leaderboard", "Heavy metal soundtrack", "No forced ads"],
+    k_trailer: "Official trailer", h_trailer: "Pure chaos at <em>60 fps</em>",
+    p_trailer: "Screens full of bullets, bosses the size of cathedrals and an original heavy metal soundtrack. All in the palm of your hand.",
+    f1: "planets", f2: "colossal bosses", f3: "bestiary creatures", f4: "Abyss waves",
+    k_fleet: "The fleet", h_fleet: "Choose your <em>ship</em>",
+    p_fleet: "Seven ships, seven pilots, seven ways to fight. Build each one piece by piece and tap to see it in action.",
+    k_vesper: "Your copilot", h_vesper: "Meet <em>Vésper</em>",
+    p_vesper: "Your ship's AI talks to you mid-battle: she warns you of danger, cheers every victory and guides you through the campaign.",
+    vq: "Pilot, the Halcyon fleet has fallen. We're all that's left. Start the engines: the Armada won't wait.",
+    k_boss: "The guardians", h_boss: "Ten bosses. <em style=\"color:var(--red);text-shadow:0 0 24px rgba(255,79,74,.6)\">No mercy.</em>",
+    p_boss: "Every planet ends in a duel against a colossus with parts to destroy, fury and a special attack. Tap to watch.",
+    boss_k: "Boss", locked_n: "+4", locked_t: "bosses await in the dark",
+    k_feat: "Why play", h_feat: "Made for <em>arcade</em> lovers",
+    k_shots: "Straight from the game", h_shots: "Take a look <em>inside</em>",
+    k_final: "Free on Android", h_final: "The fleet <em>needs you</em>",
+    p_final: "Download now, build your ship and take the Vanguard to the heart of the Armada.",
+    qr: "Point your phone camera<br>to download",
+    made: "Independent games made in Brazil", privacy: "Privacy", terms: "Terms", delete: "Delete data", contact: "Contact",
+    feats: [
+      ["skull", "Abyss mode", "100 waves, a global leaderboard and a podium for the legends. You only drop when someone passes you.", true],
+      ["wrench", "Build and evolve", "Piece by piece, color by color: every ship changes shape and power as you upgrade it."],
+      ["bolt", "Supreme power", "Every ship has exclusive weapons and a supreme attack that clears the whole screen."],
+      ["flame", "Three difficulties", "Patrol to learn, Incursion to sweat, Extermination for legends. 150 stars to hunt."],
+      ["music", "Original heavy metal", "Its own track for every planet and boss, with screams on the special attack."],
+      ["gift", "No forced ads", "Nothing interrupts your run. Ads only if you want a reward."]
+    ],
+    ships: [
+      ["vanguarda", "Vanguarda", "The ship that starts it all", "#85ff52"],
+      ["ceifadora", "Reaper", "The fastest ship in the fleet", "#5cf2ff"],
+      ["bastiao", "Bastion", "The fortress of the fleet", "#ffb347"],
+      ["mariposa", "Death Moth", "She never fights alone", "#ff6fd8"],
+      ["ossario", "Ossuary", "The flying skeleton", "#6fd3ff"],
+      ["serpe", "Wyrm", "The dragon of the fleet", "#ff7a3d"],
+      ["usurpadora", "Usurper", "The crystal queen", "#c78bff"]
+    ],
+    bosses: [["The Gravedigger", "Halcyon Graveyard", "#7cff4f"], ["The Veil", "Ghost Fleet", "#4fffd8"], ["Mother Crane", "Abandoned Shipyard", "#ffb34f"],
+      ["Jellyfish Queen", "Abyss of Jellyfish", "#c77dff"], ["The Living Cathedral", "Eternal Night", "#9fa8ff"], ["Apep", "Golden Necropolis", "#ffc94f"]],
+    trailer: "video/trailer_en.mp4", shot: "shot_en_", hl: "en"
+  }
+};
+const ICONS = {
+  skull: '<path d="M12 2a8 8 0 0 0-8 8c0 2.6 1.2 4.4 3 5.6V19a1 1 0 0 0 1 1h2v-2h1v2h2v-2h1v2h2a1 1 0 0 0 1-1v-3.4c1.8-1.2 3-3 3-5.6a8 8 0 0 0-8-8z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10.5" r="1.8" fill="currentColor"/><circle cx="15" cy="10.5" r="1.8" fill="currentColor"/>',
+  wrench: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3.5 17.2a1.6 1.6 0 0 0 2.3 2.3l5.8-5.8a4 4 0 0 0 5.1-5.4l-2.4 2.4-2.1-.5-.5-2.1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  flame: '<path d="M12 22c4 0 7-2.8 7-6.8 0-3.7-2.6-6-4-8.2-.6 2-1.6 3-2.8 3.4C12.6 7 11 4.5 8.4 2.5 8.6 6 5 8.6 5 14c0 4.6 3.1 8 7 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  music: '<path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+  gift: '<rect x="3" y="8" width="18" height="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 13v8h14v-8M12 8v13M12 8c-2-4-6-4-6-1.5S10 8 12 8zm0 0c2-4 6-4 6-1.5S14 8 12 8z" fill="none" stroke="currentColor" stroke-width="1.8"/>'
+};
+const PLAY = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 3.5v17l14-8.5z"/></svg>';
+const SHIP_T = ["0:22", "0:26", "0:25", "0:24", "0:24", "0:24", "0:23"], BOSS_T = ["0:18", "0:18", "0:18", "0:22", "0:22", "0:22"];
+const badge = t => `<span class="vbadge">${PLAY}<span class="eq"><span></span><span></span><span></span></span><b>${lang === "pt" ? "VÍDEO" : "VIDEO"}</b><i>${t}</i></span>`;
+
+// ---------------------------------------------------------------- idioma
+const qs = new URLSearchParams(location.search);
+let lang = qs.get("lang") || localStorage.getItem("nv_lang") || ((navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en");
+if (!T[lang]) lang = "pt";
+
+function storeUrl() {
+  const src = qs.get("utm_source") || (document.referrer.includes("instagram") ? "instagram" : "site");
+  const ref = encodeURIComponent("utm_source=" + src + "&utm_medium=" + (qs.get("utm_medium") || "landing") + "&utm_campaign=" + (qs.get("utm_campaign") || "necro_site"));
+  return "https://play.google.com/store/apps/details?id=com.saaclabs.necrovanguard&hl=" + T[lang].hl + "&referrer=" + ref;
+}
+
+function render() {
+  const L = T[lang];
+  document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+  document.querySelectorAll("[data-i18n]").forEach(e => { const v = L[e.dataset.i18n]; if (typeof v === "string") e.textContent = v; });
+  document.querySelectorAll("[data-i18n-html]").forEach(e => { const v = L[e.dataset.i18nHtml]; if (typeof v === "string") e.innerHTML = v; });
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+  document.querySelectorAll(".store").forEach(a => { a.href = storeUrl(); a.target = "_blank"; a.rel = "noopener"; });
+  // faixa
+  const t = L.ticker.map(s => "<span>" + s + "</span>").join("");
+  document.getElementById("tickrow").innerHTML = t + t;
+  // naves
+  document.getElementById("ships").innerHTML = L.ships.map((s, i) =>
+    `<button class="ship ch vcard" style="--c:${s[3]}" data-video="video/ship_${s[0]}.mp4" data-poster="img/poster_${s[0]}.webp" aria-label="${s[1]}">
+      <div class="frame"></div><div class="art"><img src="img/ship_${s[0]}.webp" alt="${s[1]}" loading="lazy" width="560" height="995"></div>
+      <span class="no">0${i + 1} / 07</span>${badge(SHIP_T[i])}<span class="bigplay">${PLAY}</span>
+      <div class="txt"><div class="nm">${s[1]}</div><div class="tg">${s[2]}</div></div></button>`).join("");
+  // chefes
+  document.getElementById("bossgrid").innerHTML = L.bosses.map((b, i) =>
+    `<button class="boss ch reveal vcard" style="--c:${b[2]};transition-delay:${(i % 4) * 80}ms" data-video="video/boss${i + 1}.mp4" data-poster="img/poster_boss${i + 1}.webp" aria-label="${b[0]}">
+      <img src="img/boss${i + 1}.webp" alt="${b[0]}" loading="lazy" width="560" height="995">${badge(BOSS_T[i])}<span class="bigplay">${PLAY}</span>
+      <div class="t"><div class="k">${L.boss_k} ${i + 1}/10</div><div class="n">${b[0]}</div><div class="p">${b[1]}</div></div></button>`).join("") +
+    `<div class="boss ch locked reveal" style="transition-delay:400ms"><img src="img/boss5.webp" alt="" loading="lazy"><div class="lock"><div><b>${L.locked_n}</b><span>${L.locked_t}</span></div></div></div>` +
+    `<div class="boss ch locked reveal" style="transition-delay:480ms"><img src="img/boss3.webp" alt="" loading="lazy"><div class="lock"><div><b>?</b><span>${lang === "pt" ? "o último chefe" : "the final boss"}</span></div></div></div>`;
+  // recursos
+  document.getElementById("feats").innerHTML = L.feats.map((f, i) =>
+    `<div class="feat ch reveal${f[3] ? " hot" : ""}" style="transition-delay:${(i % 3) * 90}ms"><div class="ic ch"><svg viewBox="0 0 24 24">${ICONS[f[0]]}</svg></div><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join("");
+  // capturas
+  document.getElementById("shotrail").innerHTML = ["01", "02", "03", "04", "05", "06", "07", "08"].map(n =>
+    `<div class="shot"><img src="img/${L.shot}${n}.webp" alt="" loading="lazy" width="480" height="853"></div>`).join("");
+  // trailer
+  const tv = document.getElementById("tv");
+  if (!tv.src.endsWith(L.trailer)) { tv.src = L.trailer; if (tvVisible) tv.play().catch(() => {}); }
+  typeQuote(L.vq);
+  observe();
+}
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => { lang = b.dataset.lang; localStorage.setItem("nv_lang", lang); render(); });
+
+// ---------------------------------------------------------------- aparecer ao rolar
+let io;
+function observe() {
+  io = io || new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { threshold: .14 });
+  document.querySelectorAll(".reveal:not(.on)").forEach(e => io.observe(e));
+}
+
+// números que contam
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; cio.unobserve(e.target);
+  const n = +e.target.dataset.count, t0 = performance.now();
+  const step = t => { const k = Math.min(1, (t - t0) / 1400); e.target.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}), { threshold: .6 });
+document.querySelectorAll("[data-count]").forEach(e => cio.observe(e));
+
+// ---------------------------------------------------------------- trailer: toca mudo quando aparece
+const tv = document.getElementById("tv"); let tvVisible = false;
+new IntersectionObserver(es => es.forEach(e => { tvVisible = e.isIntersecting; if (tvVisible) tv.play().catch(() => {}); else tv.pause(); }), { threshold: .35 }).observe(tv);
+document.getElementById("snd").onclick = () => { tv.muted = !tv.muted; if (!tv.muted) { tv.currentTime = tv.currentTime; tv.play(); } document.getElementById("sndx").style.display = tv.muted ? "" : "none"; };
+
+// ---------------------------------------------------------------- player das naves e chefes
+const dlg = document.getElementById("player"), pv = document.getElementById("pv");
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-video]"); if (!b) return;
+  pv.poster = b.dataset.poster; pv.src = b.dataset.video; tv.pause(); stopPv(livePv);
+  dlg.showModal(); pv.play().catch(() => {});
+});
+const closeP = () => { pv.pause(); pv.removeAttribute("src"); pv.load(); dlg.close(); };
+document.getElementById("px").onclick = closeP;
+dlg.addEventListener("click", e => { if (e.target === dlg || e.target.classList.contains("box")) closeP(); });
+dlg.addEventListener("cancel", e => { e.preventDefault(); closeP(); });
+
+// ---------------------------------------------------------------- prévias mudas nos cartões
+// PC (mouse): toca ao passar por cima. Celular: toca sozinho o cartão mais no centro da tela (um por vez).
+const HOVER = matchMedia("(hover: hover) and (pointer: fine)").matches;
+const SAVE = navigator.connection && navigator.connection.saveData;
+let livePv = null;
+function startPv(card) {
+  if (!card || SAVE || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (livePv && livePv !== card) stopPv(livePv);
+  livePv = card;
+  let v = card.querySelector("video.pv");
+  if (!v) {
+    v = document.createElement("video");
+    v.className = "pv"; v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.preload = "auto";
+    v.src = card.dataset.video + "#t=2";
+    (card.querySelector(".art") || card).appendChild(v);
+  }
+  v.play().then(() => { if (livePv === card) card.classList.add("live"); }).catch(() => {});
+}
+function stopPv(card) {
+  if (!card) return; card.classList.remove("live");
+  const v = card.querySelector("video.pv"); if (v) v.pause();
+  if (livePv === card) livePv = null;
+}
+if (HOVER) {
+  document.addEventListener("pointerover", e => { const c = e.target.closest(".vcard"); if (c && c !== livePv) startPv(c); });
+  document.addEventListener("pointerout", e => { const c = e.target.closest(".vcard"); if (c && !c.contains(e.relatedTarget)) stopPv(c); });
+} else {
+  let tmr;
+  const pick = () => {
+    if (dlg.open) return;
+    const cy = innerHeight / 2, cx = innerWidth / 2; let best = null, bd = 1e9;
+    document.querySelectorAll(".vcard").forEach(c => {
+      const r = c.getBoundingClientRect();
+      if (r.bottom < innerHeight * .2 || r.top > innerHeight * .8 || r.right < 0 || r.left > innerWidth) return;
+      const vis = (Math.min(r.right, innerWidth) - Math.max(r.left, 0)) / r.width;
+      if (vis < .85) return;
+      const d = Math.hypot(r.left + r.width / 2 - cx, r.top + r.height / 2 - cy);
+      if (d < bd) { bd = d; best = c; }
+    });
+    if (best) startPv(best); else if (livePv) stopPv(livePv);
+  };
+  const later = () => { clearTimeout(tmr); tmr = setTimeout(pick, 280); };
+  addEventListener("scroll", later, { passive: true });
+  document.getElementById("ships").addEventListener("scroll", later, { passive: true });
+}
+
+// setas do carrossel
+document.querySelectorAll(".railnav button").forEach(b => b.onclick = () => { const r = document.getElementById("ships"); r.scrollBy({ left: +b.dataset.dir * (r.querySelector(".ship").offsetWidth + 16) * 2, behavior: "smooth" }); });
+
+// ---------------------------------------------------------------- Vésper digitando
+let qt;
+function typeQuote(s) {
+  const el = document.getElementById("vq"); clearInterval(qt); el.textContent = ""; let i = 0, started = false;
+  const go = () => { if (started) return; started = true; qt = setInterval(() => { el.textContent = s.slice(0, ++i); if (i >= s.length) clearInterval(qt); }, 34); };
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { go(); o.disconnect(); } }, { threshold: .6 }).observe(el);
+}
+
+// ---------------------------------------------------------------- barra do topo e botão fixo
+const top_ = document.getElementById("top"), dock = document.getElementById("dock");
+const onScroll = () => {
+  const y = scrollY, h = innerHeight;
+  top_.classList.toggle("solid", y > h * .6);
+  dock.classList.toggle("on", y > h * .9 && y < document.body.scrollHeight - h * 1.6);
+  document.querySelector(".hero .bg").style.translate = "0 " + (y * .25) + "px";
+};
+addEventListener("scroll", onScroll, { passive: true });
+
+// ---------------------------------------------------------------- brasas verdes subindo no topo
+(() => {
+  const c = document.getElementById("fx"), x = c.getContext("2d");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let W, H, P = [], dpr = Math.min(2, devicePixelRatio || 1), run = true;
+  const size = () => { W = c.width = c.offsetWidth * dpr; H = c.height = c.offsetHeight * dpr; };
+  size(); addEventListener("resize", size);
+  const N = innerWidth < 700 ? 46 : 90;
+  const mk = (init) => ({ x: Math.random() * W, y: init ? Math.random() * H : H + 20, r: (Math.random() * 1.8 + .6) * dpr, v: (Math.random() * .6 + .25) * dpr, w: Math.random() * 6.28, a: Math.random() * .6 + .3, g: Math.random() < .82 });
+  for (let i = 0; i < N; i++) P.push(mk(true));
+  new IntersectionObserver(es => run = es[0].isIntersecting).observe(c);
+  (function f() {
+    requestAnimationFrame(f); if (!run) return;
+    x.clearRect(0, 0, W, H);
+    for (const p of P) {
+      p.y -= p.v; p.w += .02; p.x += Math.sin(p.w) * .35 * dpr;
+      if (p.y < -20) Object.assign(p, mk(false));
+      const fade = Math.min(1, p.y / (H * .35));
+      x.globalAlpha = p.a * fade; x.fillStyle = p.g ? "#85ff52" : "#ffc747";
+      x.shadowBlur = 12 * dpr; x.shadowColor = x.fillStyle;
+      x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.28); x.fill();
+    }
+  })();
+})();
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+render(); onScroll();
+</script>
+</body>
+</html>
