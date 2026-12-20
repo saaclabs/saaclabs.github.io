@@ -290,7 +290,7 @@ dialog.player .x { position: fixed; top: max(14px, env(safe-area-inset-top)); ri
         <svg class="gp" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5v17l14-8.5z"/></svg>
         <span class="lbl"><small data-i18n="get_small">Baixe grátis no</small><span>Google Play</span></span>
       </a>
-      <a class="btn ghost ch" href="#trailer">
+      <a class="btn ghost ch" href="#trailer" id="watch">
         <svg class="gp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8l6 4-6 4z"/></svg>
         <span data-i18n="watch">Ver trailer</span>
       </a>
@@ -588,6 +588,14 @@ document.querySelectorAll("[data-count]").forEach(e => cio.observe(e));
 const tv = document.getElementById("tv"); let tvVisible = false;
 new IntersectionObserver(es => es.forEach(e => { tvVisible = e.isIntersecting; if (tvVisible) tv.play().catch(() => {}); else tv.pause(); }), { threshold: .35 }).observe(tv);
 document.getElementById("snd").onclick = () => { tv.muted = !tv.muted; if (!tv.muted) { tv.currentTime = tv.currentTime; tv.play(); } document.getElementById("sndx").style.display = tv.muted ? "" : "none"; };
+// "Ver trailer": rola até o celular do trailer (não só até o topo da seção) e toca do começo, com som
+document.getElementById("watch").onclick = e => {
+  e.preventDefault();
+  tv.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+  tv.muted = false; tv.currentTime = 0;
+  tv.play().catch(() => { tv.muted = true; tv.play().catch(() => {}); });
+  document.getElementById("sndx").style.display = tv.muted ? "" : "none";
+};
 
 // ---------------------------------------------------------------- player das naves e chefes
 const dlg = document.getElementById("player"), pv = document.getElementById("pv");
