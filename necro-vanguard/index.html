@@ -208,6 +208,11 @@ section { position: relative; padding: clamp(70px, 11vw, 130px) 0; }
 .boss.locked img { filter: blur(14px) brightness(.35) saturate(.4); transform: scale(1.2); }
 .boss.locked .lock { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; text-align: center; padding: 14px; }
 .boss.locked .lock b { display: block; font: 900 clamp(32px, 7vw, 54px) Orbitron, sans-serif; color: var(--red); text-shadow: 0 0 26px rgba(255,79,74,.8); }
+.boss.final { aspect-ratio: auto; min-height: 260px; }
+@media (min-width: 900px) { .boss.final { grid-column: span 3; } .boss.final img { object-position: 50% 30%; } }
+.boss.final img { position: absolute; inset: 0; filter: blur(5px) brightness(.45) saturate(.8); transform: scale(1.08); }
+.boss.final .k2 { position: absolute; top: 12px; left: 12px; z-index: 3; font: 800 9px Orbitron, sans-serif; letter-spacing: .2em; padding: 4px 7px; background: rgba(0,0,0,.6); box-shadow: inset 0 0 0 1px var(--red); color: #fff; text-transform: uppercase; }
+.boss.locked .lock small { display: block; margin-top: 8px; font: 500 12px "Exo 2", sans-serif; color: var(--dim); letter-spacing: 0; text-transform: none; }
 .boss.locked .lock span { font: 700 11px Orbitron, sans-serif; letter-spacing: .2em; color: var(--bone); text-transform: uppercase; }
 
 /* ---------- recursos ---------- */
@@ -429,7 +434,7 @@ const T = {
     vq: "Piloto, a frota de Halcyon caiu. Só restamos nós. Ligue os motores: a Armada não vai esperar.",
     k_boss: "Os guardiões", h_boss: "Dez chefes. <em style=\"color:var(--red);text-shadow:0 0 24px rgba(255,79,74,.6)\">Nenhuma piedade.</em>",
     p_boss: "Cada planeta termina num duelo contra um colosso com peças para destruir, fúria e golpe especial. Toque para ver.",
-    boss_k: "Chefe", locked_n: "+4", locked_t: "chefes esperam no escuro",
+    boss_k: "Chefe", locked_n: "?", locked_t: "O último chefe", locked_s: "Só quem chegar ao Núcleo da Armada vai ver",
     k_feat: "Por que jogar", h_feat: "Feito para <em>quem ama</em> arcade",
     k_shots: "Direto do jogo", h_shots: "Veja por <em>dentro</em>",
     k_final: "Grátis no Android", h_final: "A frota precisa <em>de você</em>",
@@ -454,7 +459,8 @@ const T = {
       ["usurpadora", "Usurpadora", "A rainha de cristal", "#c78bff"]
     ],
     bosses: [["O Coveiro", "Cemitério de Halcyon", "#7cff4f"], ["O Véu", "Frota Fantasma", "#4fffd8"], ["Guindaste-Mãe", "Estaleiro Abandonado", "#ffb34f"],
-      ["Medusa-Rainha", "Abismo das Medusas", "#c77dff"], ["A Catedral Viva", "Noite Eterna", "#9fa8ff"], ["Apep", "Necrópole Dourada", "#ffc94f"]],
+      ["Medusa-Rainha", "Abismo das Medusas", "#c77dff"], ["A Catedral Viva", "Noite Eterna", "#9fa8ff"], ["Apep", "Necrópole Dourada", "#ffc94f"],
+      ["Coração Prismático", "Anéis de Gelo", "#8fe8ff"], ["Hélio", "Coroa Solar", "#ff9a3c"], ["Paradoxo", "A Fenda", "#ff5ce1"]],
     trailer: "video/trailer_pt.mp4", shot: "shot_", hl: "pt_BR"
   },
   en: {
@@ -473,7 +479,7 @@ const T = {
     vq: "Pilot, the Halcyon fleet has fallen. We're all that's left. Start the engines: the Armada won't wait.",
     k_boss: "The guardians", h_boss: "Ten bosses. <em style=\"color:var(--red);text-shadow:0 0 24px rgba(255,79,74,.6)\">No mercy.</em>",
     p_boss: "Every planet ends in a duel against a colossus with parts to destroy, fury and a special attack. Tap to watch.",
-    boss_k: "Boss", locked_n: "+4", locked_t: "bosses await in the dark",
+    boss_k: "Boss", locked_n: "?", locked_t: "The final boss", locked_s: "Only those who reach the Armada Core will see it",
     k_feat: "Why play", h_feat: "Made for <em>arcade</em> lovers",
     k_shots: "Straight from the game", h_shots: "Take a look <em>inside</em>",
     k_final: "Free on Android", h_final: "The fleet <em>needs you</em>",
@@ -498,7 +504,8 @@ const T = {
       ["usurpadora", "Usurper", "The crystal queen", "#c78bff"]
     ],
     bosses: [["The Gravedigger", "Halcyon Graveyard", "#7cff4f"], ["The Veil", "Ghost Fleet", "#4fffd8"], ["Mother Crane", "Abandoned Shipyard", "#ffb34f"],
-      ["Jellyfish Queen", "Abyss of Jellyfish", "#c77dff"], ["The Living Cathedral", "Eternal Night", "#9fa8ff"], ["Apep", "Golden Necropolis", "#ffc94f"]],
+      ["Jellyfish Queen", "Abyss of Jellyfish", "#c77dff"], ["The Living Cathedral", "Eternal Night", "#9fa8ff"], ["Apep", "Golden Necropolis", "#ffc94f"],
+      ["Prism Heart", "Ice Rings", "#8fe8ff"], ["Helios", "Solar Corona", "#ff9a3c"], ["Paradox", "The Rift", "#ff5ce1"]],
     trailer: "video/trailer_en.mp4", shot: "shot_en_", hl: "en"
   }
 };
@@ -511,7 +518,7 @@ const ICONS = {
   gift: '<rect x="3" y="8" width="18" height="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 13v8h14v-8M12 8v13M12 8c-2-4-6-4-6-1.5S10 8 12 8zm0 0c2-4 6-4 6-1.5S14 8 12 8z" fill="none" stroke="currentColor" stroke-width="1.8"/>'
 };
 const PLAY = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 3.5v17l14-8.5z"/></svg>';
-const SHIP_T = ["0:22", "0:26", "0:25", "0:24", "0:24", "0:24", "0:23"], BOSS_T = ["0:18", "0:18", "0:18", "0:22", "0:22", "0:22"];
+const SHIP_T = ["0:22", "0:26", "0:25", "0:24", "0:24", "0:24", "0:23"], BOSS_T = ["0:18", "0:18", "0:18", "0:22", "0:22", "0:22", "0:28", "0:27", "0:29"];
 const badge = t => `<span class="vbadge">${PLAY}<span class="eq"><span></span><span></span><span></span></span><b>${lang === "pt" ? "VÍDEO" : "VIDEO"}</b><i>${t}</i></span>`;
 
 // ---------------------------------------------------------------- idioma
@@ -546,8 +553,7 @@ function render() {
     `<button class="boss ch reveal vcard" style="--c:${b[2]};transition-delay:${(i % 4) * 80}ms" data-video="video/boss${i + 1}.mp4" data-poster="img/poster_boss${i + 1}.webp" aria-label="${b[0]}">
       <img src="img/boss${i + 1}.webp" alt="${b[0]}" loading="lazy" width="560" height="995">${badge(BOSS_T[i])}<span class="bigplay">${PLAY}</span>
       <div class="t"><div class="k">${L.boss_k} ${i + 1}/10</div><div class="n">${b[0]}</div><div class="p">${b[1]}</div></div></button>`).join("") +
-    `<div class="boss ch locked reveal" style="transition-delay:400ms"><img src="img/boss5.webp" alt="" loading="lazy"><div class="lock"><div><b>${L.locked_n}</b><span>${L.locked_t}</span></div></div></div>` +
-    `<div class="boss ch locked reveal" style="transition-delay:480ms"><img src="img/boss3.webp" alt="" loading="lazy"><div class="lock"><div><b>?</b><span>${lang === "pt" ? "o último chefe" : "the final boss"}</span></div></div></div>`;
+    `<div class="boss ch locked final reveal" style="transition-delay:240ms"><img src="img/boss_final_tease.webp" alt="" loading="lazy"><span class="k2">${L.boss_k} 10/10</span><div class="lock"><div><b>${L.locked_n}</b><span>${L.locked_t}</span><small>${L.locked_s}</small></div></div></div>`;
   // recursos
   document.getElementById("feats").innerHTML = L.feats.map((f, i) =>
     `<div class="feat ch reveal${f[3] ? " hot" : ""}" style="transition-delay:${(i % 3) * 90}ms"><div class="ic ch"><svg viewBox="0 0 24 24">${ICONS[f[0]]}</svg></div><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join("");
