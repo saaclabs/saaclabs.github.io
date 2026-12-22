@@ -1,0 +1,16 @@
+{
+  "msgs": [
+    {
+      "id": "conquistas-107",
+      "date": "2026-12-22",
+      "until": "2027-01-06",
+      "build_min": 107,
+      "title": {"pt": "Conquistas no ar!", "en": "Achievements are here!"},
+      "body": {
+        "pt": "Comandante, a frota ganhou 90 medalhas, telas novas e uma chuva de cometas. Pegue um reforço para começar.",
+        "en": "Commander, the fleet now has 90 medals, new screens and a comet storm. Take a boost to get started."
+      },
+      "reward": {"dia": 10}
+    }
+  ]
+}
