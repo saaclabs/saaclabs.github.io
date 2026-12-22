@@ -1,17 +1,17 @@
 {
-  "latest": 106,
-  "name": "2.5",
+  "latest": 107,
+  "name": "2.6",
   "min": 0,
   "notes": {
     "pt": [
-      "Vésper com voz nova em português e comentando as lutas de chefe",
-      "COLEÇÃO: álbum de comandantes e bestiário novo, com prêmios",
-      "Comandantes mais fortes, itens de EXP e de corpo inteiro no hangar"
+      "CONQUISTAS: 90 medalhas para coletar, com prêmios",
+      "Mapa, Hangar, Arsenal, Estaleiro e Loja com visual novo",
+      "Túnel com chuva de cometas e Vésper comentando as suas estrelas"
     ],
     "en": [
-      "Vesper now comments every boss fight, and bosses shout back",
-      "COLLECTION: commander album and new bestiary, with rewards",
-      "Stronger commanders, EXP items and full-body art in the hangar"
+      "ACHIEVEMENTS: 90 medals to collect, with rewards",
+      "New look for the map, Hangar, Arsenal, Shipyard and Store",
+      "Comet storms in the tunnels, and Vesper comments on your stars"
     ]
   }
 }
