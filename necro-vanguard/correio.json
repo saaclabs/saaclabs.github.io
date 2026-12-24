@@ -1,16 +1,40 @@
 {
   "msgs": [
     {
+      "id": "natal-2026",
+      "date": "2026-12-24",
+      "until": "2027-01-06",
+      "title": {
+        "pt": "Feliz Natal, comandante!",
+        "en": "Merry Christmas, commander!"
+      },
+      "body": {
+        "pt": "Até no Cemitério de Halcyon há uma luz acesa hoje. Obrigado por voar com a gente neste ano. A Vésper e toda a frota deixaram um presente para você.",
+        "en": "Even in the Halcyon Graveyard, a light is shining today. Thank you for flying with us this year. Vésper and the whole fleet left you a gift."
+      },
+      "reward": {
+        "dia": 25,
+        "supply": {
+          "fenix_ouro": 1
+        }
+      }
+    },
+    {
       "id": "conquistas-107",
       "date": "2026-12-22",
       "until": "2027-01-06",
       "build_min": 107,
-      "title": {"pt": "Conquistas no ar!", "en": "Achievements are here!"},
+      "title": {
+        "pt": "Conquistas no ar!",
+        "en": "Achievements are here!"
+      },
       "body": {
         "pt": "Comandante, a frota ganhou 90 medalhas, telas novas e uma chuva de cometas. Pegue um reforço para começar.",
         "en": "Commander, the fleet now has 90 medals, new screens and a comet storm. Take a boost to get started."
       },
-      "reward": {"dia": 10}
+      "reward": {
+        "dia": 10
+      }
     }
   ]
 }
