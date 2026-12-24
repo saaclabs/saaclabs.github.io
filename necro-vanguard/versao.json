@@ -1,17 +1,17 @@
 {
-  "latest": 107,
-  "name": "2.6",
+  "latest": 109,
+  "name": "2.8",
   "min": 0,
   "notes": {
     "pt": [
-      "CONQUISTAS: 90 medalhas para coletar, com prêmios",
-      "Mapa, Hangar, Arsenal, Estaleiro e Loja com visual novo",
-      "Túnel com chuva de cometas e Vésper comentando as suas estrelas"
+      "MODO TITÃ: 3 naves contra um chefe gigante, com ranking semanal",
+      "Tela HOJE: ordens do dia, expedições e uma comandante em 7 dias",
+      "Maestria das naves e treinamento de comandantes"
     ],
     "en": [
-      "ACHIEVEMENTS: 90 medals to collect, with rewards",
-      "New look for the map, Hangar, Arsenal, Shipyard and Store",
-      "Comet storms in the tunnels, and Vesper comments on your stars"
+      "TITAN MODE: 3 ships against a giant boss, with a weekly ranking",
+      "TODAY screen: daily orders, expeditions and a commander in 7 days",
+      "Ship Mastery and commander training"
     ]
   }
 }
