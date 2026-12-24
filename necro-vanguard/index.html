@@ -4,22 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NECRO VANGUARD · Shmup 3D grátis para Android</title>
-<meta name="description" content="A última frota contra a Armada dos mortos. 10 planetas, 10 chefes, 7 naves para montar peça por peça e o ranking do Abismo. Grátis no Google Play.">
+<meta name="description" content="A última frota contra a Armada dos mortos. 10 planetas, 10 chefes, 4 titãs, 7 naves para montar peça por peça e ranking mundial. Grátis no Google Play.">
 <meta name="theme-color" content="#030604">
 <meta property="og:type" content="website">
 <meta property="og:title" content="NECRO VANGUARD · A última frota">
-<meta property="og:description" content="Shmup 3D grátis para Android: 10 planetas, 10 chefes, 7 naves e o ranking do Abismo.">
+<meta property="og:description" content="Shmup 3D grátis para Android: 10 planetas, 10 chefes, 4 titãs, 7 naves e ranking mundial.">
 <meta property="og:image" content="https://saaclabs.github.io/necro-vanguard/img/og.jpg">
 <meta property="og:url" content="https://saaclabs.github.io/necro-vanguard/">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://saaclabs.github.io/necro-vanguard/">
 <link rel="icon" href="img/necro-icon.webp">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preload" as="font" href="../fonts/Orbitron.ttf" type="font/ttf" crossorigin>
+<link rel="preload" as="font" href="../fonts/Orbitron.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/hero_v.webp" media="(max-aspect-ratio: 1/1)">
 <link rel="preload" as="image" href="img/hero_h.webp" media="(min-aspect-ratio: 1/1)">
 <style>
-@font-face { font-family: Orbitron; src: url(../fonts/Orbitron.ttf) format("truetype"); font-weight: 400 900; font-display: swap; }
-@font-face { font-family: "Exo 2"; src: url(../fonts/Exo2.ttf) format("truetype"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Orbitron; src: url(../fonts/Orbitron.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Exo 2"; src: url(../fonts/Exo2.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 :root {
   --g: #85ff52; --g2: #c9ff9e; --gd: #2c6a12; --ink: #061003; --bg: #030604; --bg2: #07100a;
   --gold: #ffc747; --bone: #dbcca8; --w: #f2eddb; --dim: #9aa38f; --faint: #5b6453; --red: #ff4f4a;
@@ -131,6 +132,7 @@ section { position: relative; padding: clamp(70px, 11vw, 130px) 0; }
 .rail { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 34px 20px 26px; margin: 0 -20px; scrollbar-width: none; }
 .rail::-webkit-scrollbar { display: none; }
 @media (min-width: 1220px) { .rail { padding-left: calc((100vw - 1180px) / 2); padding-right: calc((100vw - 1180px) / 2); margin: 0 calc((1180px - 100vw) / 2); } }
+.ship, .boss { font-family: inherit; }
 .ship { --c: var(--g); position: relative; flex: none; width: min(300px, 74vw); aspect-ratio: 9/15; scroll-snap-align: center; cursor: pointer; border: 0; padding: 0; background: #000; color: var(--w); text-align: left;
   --cut: 18px; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
 .ship:hover { transform: translateY(-8px); }
@@ -227,6 +229,74 @@ section { position: relative; padding: clamp(70px, 11vw, 130px) 0; }
 .feat.hot { box-shadow: inset 0 0 0 1px rgba(255,199,71,.5); background: linear-gradient(160deg, rgba(255,199,71,.12), rgba(3,6,4,.4) 60%); }
 .feat.hot .ic { color: var(--gold); background: rgba(255,199,71,.1); box-shadow: inset 0 0 0 1px rgba(255,199,71,.55); }
 
+/* ---------- menu do topo (PC) ---------- */
+.menu { display: none; gap: 26px; font: 600 15px "Exo 2", sans-serif; }
+.menu a { text-decoration: none; color: var(--w); padding: 10px 0; text-shadow: 0 1px 8px #000; }
+.menu a:hover { color: var(--g); }
+@media (min-width: 1000px) { .menu { display: flex; margin-right: 12px; } }
+
+/* ---------- abertura em vídeo no celular ---------- */
+.hero .vbg { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; opacity: 0; transition: opacity 1s; }
+.hero .vbg.on { opacity: 1; }
+
+/* ---------- filmes da história ---------- */
+.story { overflow: hidden; }
+.story .grid { display: grid; gap: 40px clamp(40px, 6vw, 90px); align-items: center; }
+.films { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 2vw, 24px); }
+.films .ship { width: 100%; aspect-ratio: 9/15; }
+.films .ship:nth-child(2) { margin-top: 44px; margin-bottom: -44px; }
+.films .ship .nm { font-size: clamp(16px, 2.2vw, 25px); line-height: 1.1; }
+@media (min-width: 900px) { .story .grid { grid-template-columns: 1fr 1.25fr; } }
+@media (max-width: 600px) {
+  .films .ship .txt { left: 12px; right: 12px; bottom: 14px; } .films .ship .tg { font-size: 13px; line-height: 1.35; margin-top: 4px; }
+  .films .bigplay { width: 58px; height: 58px; margin: -29px 0 0 -29px; top: 36%; } .films .bigplay svg { width: 22px; height: 22px; }
+}
+.ptnote { margin-top: 18px; color: var(--dim); font-size: 15px; }
+
+/* ---------- modo Titã: quatro faixas, a da semana fica aberta ---------- */
+.titans { padding-bottom: 0; }
+.titans .how { display: grid; gap: 18px 40px; margin: 30px 0 0; padding: 0; list-style: none; color: var(--bone); }
+@media (min-width: 900px) { .titans .how { grid-template-columns: repeat(3, 1fr); } }
+.titans .how b { display: block; color: var(--w); font: 800 16px Orbitron, sans-serif; margin-bottom: 4px; }
+.tband { --sl: 70px; display: flex; height: min(76vh, 740px); min-height: 520px; margin-top: 46px; overflow: hidden; }
+.tt { --c: var(--g); position: relative; flex: 1 1 0; min-width: 0; margin: 0 calc(var(--sl) * -1 + 4px) 0 0; padding: 0; border: 0; background: #020302; color: var(--w); text-align: left; font: inherit; overflow: hidden;
+  clip-path: polygon(var(--sl) 0, 100% 0, calc(100% - var(--sl)) 100%, 0 100%); transition: flex-grow .7s cubic-bezier(.2,.8,.2,1); }
+.tt:first-child { margin-left: calc(var(--sl) * -1); } .tt:last-child { margin-right: calc(var(--sl) * -1); }
+.tt.now { flex-grow: 1.75; }
+button.tt { cursor: pointer; }
+.tt img, .tt video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform .9s cubic-bezier(.2,.8,.2,1), opacity .6s; }
+.tt .pv { opacity: 0; } .tt.live .pv { opacity: 1; }
+button.tt:hover img { transform: scale(1.04); }
+.tt.lock img { filter: brightness(.42) contrast(1.35) saturate(.35); }
+.tt::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 42%, rgba(2,4,2,.93) 86%); pointer-events: none; }
+.tt .t { position: absolute; z-index: 2; left: 30px; right: calc(var(--sl) + 16px); bottom: 30px; }
+.tt:first-child .t { left: calc(var(--sl) + max(20px, (100vw - 1180px) / 2)); }
+.tt .n { font: 900 clamp(20px, 2.3vw, 36px)/1.05 Orbitron, sans-serif; text-transform: uppercase; text-shadow: 0 0 20px var(--c), 0 2px 8px #000; }
+.tt.lock .n { font-size: clamp(16px, 1.45vw, 24px); }
+.tt .e { margin-top: 8px; font-weight: 700; color: var(--c); font-size: 15px; line-height: 1.35; }
+.tt .p { margin-top: 8px; color: var(--bone); font-size: 15px; line-height: 1.45; max-width: 34em; }
+.tt .wk { display: inline-block; margin-bottom: 12px; padding: 6px 12px; font: 800 13px "Exo 2", sans-serif; background: var(--c); color: #050805; }
+.tt .see { display: inline-flex; align-items: center; gap: 9px; margin-top: 14px; font-weight: 800; font-size: 15px; }
+.tt .see svg { width: 34px; height: 34px; padding: 10px 9px 10px 11px; border-radius: 50%; color: #050805; background: var(--c); }
+@media (max-width: 899px) {
+  .tband { --sl: 0px; flex-direction: column; height: auto; min-height: 0; gap: 5px; }
+  .tt, .tt:first-child, .tt:last-child { margin: 0; flex: none; height: 250px; clip-path: polygon(0 26px, 100% 0, 100% calc(100% - 26px), 0 100%); margin-bottom: -22px; }
+  .tt.now { height: 520px; }
+  .tt .t, .tt:first-child .t { left: 20px; right: 20px; bottom: 40px; }
+  .tt .n { font-size: 25px; } .tt.lock .n { font-size: 20px; }
+  .tt.vcard:not(.now) { height: 440px; }
+  .tt.lock .p { max-width: 80%; }
+}
+
+/* ---------- Vésper em vídeo e novidades ---------- */
+.vesper .pic .vcard { display: block; width: 100%; aspect-ratio: 4/5; position: relative; padding: 0; border: 0; background: #000; cursor: pointer; overflow: hidden; --c: var(--g); --cut: 22px; }
+.vesper .pic .vcard img { height: 100%; aspect-ratio: auto; object-position: 50% 10%; }
+.vesper .pic .bigplay { top: auto; bottom: 26px; left: 65px; }
+.news { margin-top: 40px; padding: 26px 0; border-top: 1px solid rgba(133,255,82,.25); border-bottom: 1px solid rgba(133,255,82,.25); display: grid; gap: 10px 50px; }
+.news h3 { margin: 0; font: 800 18px/1.3 Orbitron, sans-serif; color: var(--gold); }
+.news ul { margin: 0; padding: 0; list-style: none; color: var(--bone); } .news li { padding: 3px 0; }
+@media (min-width: 900px) { .news { grid-template-columns: 300px 1fr; } }
+
 /* ---------- capturas ---------- */
 .shots .rail { padding-top: 26px; }
 .shot { flex: none; width: min(230px, 56vw); aspect-ratio: 9/16; scroll-snap-align: center; border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 2px rgba(133,255,82,.3), 0 20px 50px rgba(0,0,0,.6); background: #000; }
@@ -272,6 +342,7 @@ dialog.player .x { position: fixed; top: max(14px, env(safe-area-inset-top)); ri
 <header class="top" id="top">
   <a class="brand" href="#"><img src="img/necro-icon.webp" alt=""><span>NECRO VANGUARD</span></a>
   <div class="sp"></div>
+  <nav class="menu"><a href="#historia" data-i18n="m_story">História</a><a href="#titas" data-i18n="m_titan">Titãs</a><a href="#naves" data-i18n="m_ships">Naves</a><a href="#chefes" data-i18n="m_boss">Chefes</a></nav>
   <div class="lang" role="group" aria-label="Idioma / Language"><button data-lang="pt">PT</button><button data-lang="en">EN</button></div>
   <a class="btn mini ch store" href="#" data-i18n="get_short">Baixar</a>
 </header>
@@ -279,6 +350,7 @@ dialog.player .x { position: fixed; top: max(14px, env(safe-area-inset-top)); ri
 <!-- TOPO -->
 <section class="hero">
   <div class="bg"></div>
+  <video class="vbg" id="vbg" muted loop playsinline preload="none"></video>
   <canvas id="fx"></canvas>
   <div class="in">
     <img class="logo" src="img/necro-logo.webp" alt="NECRO VANGUARD" width="900" height="453">
@@ -294,7 +366,7 @@ dialog.player .x { position: fixed; top: max(14px, env(safe-area-inset-top)); ri
         <span data-i18n="watch">Ver trailer</span>
       </a>
     </div>
-    <div class="chips"><span data-i18n="c1">10 planetas</span><span data-i18n="c2">10 chefes</span><span data-i18n="c3">7 naves</span></div>
+    <div class="chips"><span data-i18n="c1">10 planetas</span><span data-i18n="c2">10 chefes</span><span data-i18n="c4">4 titãs</span><span data-i18n="c3">7 naves</span></div>
   </div>
   <div class="scroll" aria-hidden="true"></div>
 </section>
@@ -311,7 +383,7 @@ dialog.player .x { position: fixed; top: max(14px, env(safe-area-inset-top)); ri
       <div class="facts">
         <div class="fact ch"><b data-count="10">10</b><span data-i18n="f1">planetas</span></div>
         <div class="fact ch"><b data-count="10">10</b><span data-i18n="f2">chefes colossais</span></div>
-        <div class="fact ch"><b data-count="139">139</b><span data-i18n="f3">criaturas no bestiário</span></div>
+        <div class="fact ch"><b data-count="4">4</b><span data-i18n="f3">titãs</span></div>
         <div class="fact ch"><b data-count="100">100</b><span data-i18n="f4">ondas no Abismo</span></div>
       </div>
     </div>
@@ -323,6 +395,28 @@ dialog.player .x { position: fixed; top: max(14px, env(safe-area-inset-top)); ri
       </div>
     </div>
   </div>
+</section>
+
+<!-- HISTÓRIA -->
+<section class="story" id="historia">
+  <div class="wrap grid">
+    <div class="reveal">
+      <h2 class="title" data-i18n-html="h_story">Uma nave feita <em>dos mortos</em></h2>
+      <p class="lead" data-i18n="p_story"></p>
+      <p class="ptnote" data-i18n="ptnote"></p>
+    </div>
+    <div class="films reveal" id="films"></div>
+  </div>
+</section>
+
+<!-- MODO TITÃ -->
+<section class="titans" id="titas">
+  <div class="wrap reveal">
+    <h2 class="title" data-i18n-html="h_titan">Modo <em>Titã</em></h2>
+    <p class="lead" data-i18n="p_titan"></p>
+    <ul class="how" id="how"></ul>
+  </div>
+  <div class="tband" id="tband"></div>
 </section>
 
 <!-- NAVES -->
@@ -341,7 +435,7 @@ dialog.player .x { position: fixed; top: max(14px, env(safe-area-inset-top)); ri
 <!-- VÉSPER -->
 <section class="vesper">
   <div class="wrap grid">
-    <div class="pic reveal"><img class="ch" src="img/vesper_hero.webp" alt="Vésper" loading="lazy" width="820" height="1457"></div>
+    <div class="pic reveal"><button class="vcard ch" data-video="video/vesper.mp4" data-pv="../video/loop_vesper.mp4" data-poster="img/vesper_hero.webp" aria-label="Vésper"><img src="img/vesper_hero.webp" alt="" loading="lazy" width="820" height="1457"><span class="bigplay"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 3.5v17l14-8.5z"/></svg></span></button></div>
     <div class="reveal">
       <div class="kicker" data-i18n="k_vesper">Sua copiloto</div>
       <h2 class="title" data-i18n-html="h_vesper">Conheça a <em>Vésper</em></h2>
@@ -371,6 +465,7 @@ dialog.player .x { position: fixed; top: max(14px, env(safe-area-inset-top)); ri
       <h2 class="title" data-i18n-html="h_feat">Feito para <em>quem ama</em> arcade</h2>
     </div>
     <div class="feats" id="feats"></div>
+    <div class="news" id="news" hidden><h3 id="nv"></h3><ul id="nl"></ul></div>
   </div>
 </section>
 
@@ -421,11 +516,22 @@ const T = {
     get_short: "Baixar", get_small: "Baixe grátis no", get_dock: "Baixar grátis · Google Play", watch: "Ver trailer",
     tagline: "A última frota contra a <b>Armada dos mortos</b>",
     sub: "Um shmup 3D com chefes colossais, naves montadas peça por peça e um ranking que nunca acaba. Grátis para Android.",
-    c1: "10 planetas", c2: "10 chefes", c3: "7 naves",
-    ticker: ["Shmup 3D grátis", "10 planetas", "10 chefes colossais", "7 naves", "Ranking do Abismo", "Trilha heavy metal", "Sem anúncios forçados"],
+    c1: "10 planetas", c2: "10 chefes", c3: "7 naves", c4: "4 titãs", m_story: "História", m_titan: "Titãs", m_ships: "Naves", m_boss: "Chefes",
+    ticker: ["Shmup 3D grátis", "10 planetas", "10 chefes colossais", "Modo Titã", "7 naves", "Ranking do Abismo", "Trilha heavy metal", "Sem anúncios forçados"],
     k_trailer: "Trailer oficial", h_trailer: "Puro caos em <em>60 fps</em>",
     p_trailer: "Telas tomadas por tiros, chefes do tamanho de catedrais e uma trilha de heavy metal original. Tudo isso na palma da mão.",
-    f1: "planetas", f2: "chefes colossais", f3: "criaturas no bestiário", f4: "ondas no Abismo",
+    f1: "planetas", f2: "chefes colossais", f3: "titãs", f4: "ondas no Abismo",
+    h_story: "Uma nave feita <em>dos mortos</em>",
+    p_story: "A frota de Halcyon caiu inteira numa noite. Dos destroços saíram uma única nave e a inteligência que mora nela. Dois filmes curtos contam como a guerra recomeçou.",
+    ptnote: "", films: [["A última nave", "Kyra herda a única nave que sobrou.", "0:31"], ["Ela acordou", "Vésper abre os olhos diante do Soberano.", "0:38"]],
+    h_titan: "Modo <em>Titã</em>", p_titan: "Um colosso que ocupa a tela inteira e um ranking que recomeça a cada semana. Quando ele cai, outro já está a caminho.",
+    how: [["Três naves juntas", "Monte um trio da sua frota, com um comandante em cada nave. As três atacam ao mesmo tempo."], ["Toque na hora certa", "Quando o círculo fecha sobre uma nave, um toque faz ela escapar do golpe."], ["De terça a domingo", "Faça mais pontos na semana e leve o prêmio da sua colocação."]],
+    tnow: "Nesta semana", tnext: "Próxima semana", tsee: "Ver o filme", tlock: "Sinal desconhecido",
+    titans: [["Argos", "O titã que nunca dorme", "Vigiava a fronteira da Armada, até esquecer como se fecha o olho. Mil anos acordado.", "Tem alguma coisa olhando para nós."],
+      ["Columbina", "A boneca do império morto", "Fizeram a boneca para alegrar um império. O império morreu, e ela continua dançando.", "Está ouvindo? Parece uma caixinha de música."],
+      ["Tifão", "A tempestade que engole mundos", "Não nasceu, se formou: uma tempestade que engoliu tantos mundos que aprendeu a odiar.", "Os sensores enlouqueceram. Vem uma tempestade aí."],
+      ["Gólgota", "O titã que veste a frota morta", "Cada placa dele foi uma nave que não voltou. Ele veste os mortos.", "Ossos do tamanho de luas… e estão se mexendo."]],
+    news: "Novidades da versão ",
     k_fleet: "A frota", h_fleet: "Escolha a sua <em>nave</em>",
     p_fleet: "Sete naves, sete pilotos, sete jeitos de lutar. Monte cada uma peça por peça e toque para ver em ação.",
     k_vesper: "Sua copiloto", h_vesper: "Conheça a <em>Vésper</em>",
@@ -446,6 +552,9 @@ const T = {
       ["bolt", "Poder supremo", "Cada nave tem armas exclusivas e um golpe supremo que limpa a tela inteira."],
       ["flame", "Três dificuldades", "Patrulha para aprender, Incursão para suar, Extermínio para os lendários. 150 estrelas para caçar."],
       ["music", "Heavy metal original", "Trilha própria para cada planeta e cada chefe, com gritos no golpe especial."],
+      ["star", "Todo dia tem missão", "Ordens do dia, expedições e uma comandante de presente em sete dias."],
+      ["users", "Comandantes", "Cada piloto tem habilidades próprias para treinar e levar para a batalha."],
+      ["medal", "31 conquistas", "São 93 medalhas para caçar e a maestria de cada nave para subir."],
       ["gift", "Sem anúncios forçados", "Nada interrompe a partida. Anúncio só se você quiser uma recompensa."]
     ],
     ships: [
@@ -466,11 +575,22 @@ const T = {
     get_short: "Get it", get_small: "Get it free on", get_dock: "Get it free · Google Play", watch: "Watch trailer",
     tagline: "The last fleet against the <b>Armada of the dead</b>",
     sub: "A 3D shmup with colossal bosses, ships you build piece by piece and a leaderboard that never ends. Free on Android.",
-    c1: "10 planets", c2: "10 bosses", c3: "7 ships",
-    ticker: ["Free 3D shmup", "10 planets", "10 colossal bosses", "7 ships", "Abyss leaderboard", "Heavy metal soundtrack", "No forced ads"],
+    c1: "10 planets", c2: "10 bosses", c3: "7 ships", c4: "4 titans", m_story: "Story", m_titan: "Titans", m_ships: "Ships", m_boss: "Bosses",
+    ticker: ["Free 3D shmup", "10 planets", "10 colossal bosses", "Titan mode", "7 ships", "Abyss leaderboard", "Heavy metal soundtrack", "No forced ads"],
     k_trailer: "Official trailer", h_trailer: "Pure chaos at <em>60 fps</em>",
     p_trailer: "Screens full of bullets, bosses the size of cathedrals and an original heavy metal soundtrack. All in the palm of your hand.",
-    f1: "planets", f2: "colossal bosses", f3: "bestiary creatures", f4: "Abyss waves",
+    f1: "planets", f2: "colossal bosses", f3: "titans", f4: "Abyss waves",
+    h_story: "A ship made <em>of the dead</em>",
+    p_story: "The whole Halcyon fleet fell in a single night. Out of the wreckage came one ship and the AI that lives inside it. Two short films tell how the war began again.",
+    ptnote: "The films are in Portuguese. The trailer above and the whole game are available in English.", films: [["The last ship", "Kyra inherits the only ship left.", "0:31"], ["She woke up", "Vésper opens her eyes before the Sovereign.", "0:38"]],
+    h_titan: "Titan <em>mode</em>", p_titan: "A colossus that fills the whole screen and a leaderboard that starts over every week. When one falls, the next is already on its way.",
+    how: [["Three ships together", "Pick a trio from your fleet, with a commander in each ship. All three attack at once."], ["Tap at the right moment", "When the circle closes on a ship, one tap makes it dodge the blow."], ["Tuesday to Sunday", "Score higher during the week and collect the prize for your rank."]],
+    tnow: "This week", tnext: "Next week", tsee: "Watch the film", tlock: "Unknown signal",
+    titans: [["Argos", "The titan that never sleeps", "He watched the border of the Armada, until he forgot how to close his eye. A thousand years awake.", "Something is looking at us."],
+      ["Columbina", "The doll of the dead empire", "They made the doll to cheer an empire. The empire died, and she keeps dancing.", "Do you hear that? It sounds like a music box."],
+      ["Typhon", "The storm that swallows worlds", "He was not born, he formed: a storm that swallowed so many worlds it learned to hate.", "The sensors have gone crazy. There is a storm coming."],
+      ["Golgotha", "The titan that wears the dead fleet", "Every plate on him was a ship that never came back. He wears the dead.", "Bones the size of moons… and they are moving."]],
+    news: "New in version ",
     k_fleet: "The fleet", h_fleet: "Choose your <em>ship</em>",
     p_fleet: "Seven ships, seven pilots, seven ways to fight. Build each one piece by piece and tap to see it in action.",
     k_vesper: "Your copilot", h_vesper: "Meet <em>Vésper</em>",
@@ -491,6 +611,9 @@ const T = {
       ["bolt", "Supreme power", "Every ship has exclusive weapons and a supreme attack that clears the whole screen."],
       ["flame", "Three difficulties", "Patrol to learn, Incursion to sweat, Extermination for legends. 150 stars to hunt."],
       ["music", "Original heavy metal", "Its own track for every planet and boss, with screams on the special attack."],
+      ["star", "Missions every day", "Daily orders, expeditions and a free commander in seven days."],
+      ["users", "Commanders", "Every pilot has abilities of their own to train and take into battle."],
+      ["medal", "31 achievements", "There are 93 medals to hunt and a mastery level to raise on every ship."],
       ["gift", "No forced ads", "Nothing interrupts your run. Ads only if you want a reward."]
     ],
     ships: [
@@ -509,6 +632,9 @@ const T = {
   }
 };
 const ICONS = {
+  star: '<rect x="3.5" y="5" width="17" height="15.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 2.5v5M16 2.5v5M9 15l2.2 2.2L15.5 13" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+  users: '<path d="M12 3a4.2 4.2 0 0 1 4.2 4.2c0 2.6-1.9 4.8-4.2 4.8s-4.2-2.2-4.2-4.8A4.2 4.2 0 0 1 12 3zM4 21c.6-4.400 3.800-6.500 8-6.500s7.400 2.100 8 6.500z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  medal: '<path d="M8 2.500l4 7 4-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="15.500" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 12.500v6" stroke="currentColor" stroke-width="1.8"/>',
   skull: '<path d="M12 2a8 8 0 0 0-8 8c0 2.6 1.2 4.4 3 5.6V19a1 1 0 0 0 1 1h2v-2h1v2h2v-2h1v2h2a1 1 0 0 0 1-1v-3.4c1.8-1.2 3-3 3-5.6a8 8 0 0 0-8-8z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10.5" r="1.8" fill="currentColor"/><circle cx="15" cy="10.5" r="1.8" fill="currentColor"/>',
   wrench: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3.5 17.2a1.6 1.6 0 0 0 2.3 2.3l5.8-5.8a4 4 0 0 0 5.1-5.4l-2.4 2.4-2.1-.5-.5-2.1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
   bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
@@ -519,6 +645,20 @@ const ICONS = {
 const PLAY = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 3.5v17l14-8.5z"/></svg>';
 const SHIP_T = ["0:22", "0:26", "0:25", "0:24", "0:24", "0:24", "0:23"], BOSS_T = ["0:18", "0:18", "0:18", "0:22", "0:22", "0:22", "0:28", "0:27", "0:29", "0:56"];
 const badge = t => `<span class="vbadge">${PLAY}<span class="eq"><span></span><span></span><span></span></span><b>${lang === "pt" ? "VÍDEO" : "VIDEO"}</b><i>${t}</i></span>`;
+
+// semana do titã: vira na terça (dia de Brasília), igual ao jogo (bf_data.gd)
+const W0 = 2973, WEEK = Math.floor((Math.floor((Date.now() / 1000 - 10800) / 86400) + 2) / 7);
+const TITANS = [["argos", "#9be83a"], ["columbina", "#ff4a5c"], ["tifao", "#5ac0ff"], ["golgota", "#ff8a3c"]];
+
+// novidades: lê o mesmo arquivo que avisa o jogo, então se atualiza sozinho a cada versão
+let ver = null;
+function news() {
+  if (!ver) return;
+  document.getElementById("nv").textContent = T[lang].news + ver.name;
+  document.getElementById("nl").replaceChildren(...(ver.notes[lang] || []).map(s => { const l = document.createElement("li"); l.textContent = s; return l; }));
+  document.getElementById("news").hidden = false;
+}
+fetch("versao.json").then(r => r.json()).then(j => { if (j.name && j.notes) { ver = j; news(); } }).catch(() => {});
 
 // ---------------------------------------------------------------- idioma
 const qs = new URLSearchParams(location.search);
@@ -547,6 +687,20 @@ function render() {
       <div class="frame"></div><div class="art"><img src="img/ship_${s[0]}.webp" alt="${s[1]}" loading="lazy" width="560" height="995"></div>
       <span class="no">0${i + 1} / 07</span>${badge(SHIP_T[i])}<span class="bigplay">${PLAY}</span>
       <div class="txt"><div class="nm">${s[1]}</div><div class="tg">${s[2]}</div></div></button>`).join("");
+  // filmes da história
+  document.getElementById("films").innerHTML = L.films.map((f, i) => { const k = ["ultima_nave", "ela_acordou"][i];
+    return `<button class="ship ch vcard" style="--c:${["#85ff52", "#ff4f4a"][i]}" data-video="video/film_${k}.mp4" data-pv="../video/loop_${["kyra", "soberano"][i]}.mp4" data-poster="img/film_${k}.webp" aria-label="${f[0]}">
+      <div class="frame"></div><div class="art"><img src="img/film_${k}.webp" alt="" loading="lazy"></div><span class="bigplay">${PLAY}</span>
+      <div class="txt"><div class="nm">${f[0]}</div><div class="tg">${f[1]}</div></div></button>`; }).join("");
+  document.getElementById("how").innerHTML = L.how.map(x => `<li><b>${x[0]}</b>${x[1]}</li>`).join("");
+  // titãs: o da semana vem primeiro; quem ainda não estreou aparece no escuro, só com o aviso
+  const first = ((WEEK - W0) % 4 + 4) % 4;
+  document.getElementById("tband").innerHTML = [0, 1, 2, 3].map(j => { const i = (first + j) % 4, t = L.titans[i], id = TITANS[i][0], known = WEEK - W0 >= i || i < 2, film = i < 2;
+    const head = j === 0 ? `<div class="wk">${L.tnow}</div>` : j === 1 ? `<div class="wk" style="background:rgba(0,0,0,.65);color:var(--w)">${L.tnext}</div>` : "";
+    return `<${film ? "button" : "div"} class="tt${j ? "" : " now"}${known ? "" : " lock"}${film ? " vcard" : ""}" style="--c:${TITANS[i][1]}"${film ? ` data-video="video/titan_${id}.mp4" data-pv="../video/loop_${id}.mp4" data-poster="img/film_titan_${id}.webp"` : ""}>
+      <img src="img/titan_${id}.webp" alt="" loading="lazy">
+      <div class="t">${head}<div class="n">${known ? t[0] : L.tlock}</div>${known ? `<div class="e">${t[1]}</div><div class="p">${t[2]}</div>` : `<div class="p">${t[3]}</div>`}${film ? `<div class="see">${PLAY}${L.tsee}</div>` : ""}</div></${film ? "button" : "div"}>`; }).join("");
+  news();
   // chefes
   document.getElementById("bossgrid").innerHTML = L.bosses.map((b, i) =>
     `<button class="boss ch reveal vcard${i === 9 ? " final" : ""}" style="--c:${b[2]};transition-delay:${(i % 4) * 80}ms" data-video="video/boss${i + 1}.mp4" data-poster="img/poster_boss${i + 1}.webp" aria-label="${b[0]}">
@@ -556,7 +710,7 @@ function render() {
   document.getElementById("feats").innerHTML = L.feats.map((f, i) =>
     `<div class="feat ch reveal${f[3] ? " hot" : ""}" style="transition-delay:${(i % 3) * 90}ms"><div class="ic ch"><svg viewBox="0 0 24 24">${ICONS[f[0]]}</svg></div><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join("");
   // capturas
-  document.getElementById("shotrail").innerHTML = ["01", "02", "03", "04", "05", "06", "07", "08"].map(n =>
+  document.getElementById("shotrail").innerHTML = ["01", "02", "03", "04", "05", "06"].map(n =>
     `<div class="shot"><img src="img/${L.shot}${n}.webp" alt="" loading="lazy" width="480" height="853"></div>`).join("");
   // trailer
   const tv = document.getElementById("tv");
@@ -564,7 +718,7 @@ function render() {
   typeQuote(L.vq);
   observe();
 }
-document.querySelectorAll(".lang button").forEach(b => b.onclick = () => { lang = b.dataset.lang; localStorage.setItem("nv_lang", lang); render(); });
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => { lang = b.dataset.lang; localStorage.setItem("nv_lang", lang); localStorage.setItem("lang", lang); render(); });
 
 // ---------------------------------------------------------------- aparecer ao rolar
 let io;
@@ -620,7 +774,7 @@ function startPv(card) {
   if (!v) {
     v = document.createElement("video");
     v.className = "pv"; v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.preload = "auto";
-    v.src = card.dataset.video + "#t=2";
+    v.src = card.dataset.pv || card.dataset.video + "#t=2";
     (card.querySelector(".art") || card).appendChild(v);
   }
   v.play().then(() => { if (livePv === card) card.classList.add("live"); }).catch(() => {});
@@ -642,7 +796,7 @@ if (HOVER) {
       const r = c.getBoundingClientRect();
       if (r.bottom < innerHeight * .2 || r.top > innerHeight * .8 || r.right < 0 || r.left > innerWidth) return;
       const vis = (Math.min(r.right, innerWidth) - Math.max(r.left, 0)) / r.width;
-      if (vis < .85) return;
+      if (vis < .85 && !c.closest(".films")) return;
       const d = Math.hypot(r.left + r.width / 2 - cx, r.top + r.height / 2 - cy);
       if (d < bd) { bd = d; best = c; }
     });
@@ -651,6 +805,13 @@ if (HOVER) {
   const later = () => { clearTimeout(tmr); tmr = setTimeout(pick, 280); };
   addEventListener("scroll", later, { passive: true });
   document.getElementById("ships").addEventListener("scroll", later, { passive: true });
+}
+
+// abertura do celular: a montagem dos filmes por cima da arte parada
+if (matchMedia("(max-aspect-ratio: 1/1)").matches && !SAVE && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const vb = document.getElementById("vbg");
+  vb.onplaying = () => vb.classList.add("on");
+  new IntersectionObserver(es => { if (es[0].isIntersecting) { if (!vb.src) vb.src = "../video/abertura_v.mp4"; vb.play().catch(() => {}); } else vb.pause(); }).observe(vb);
 }
 
 // setas do carrossel

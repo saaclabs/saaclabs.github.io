@@ -2,268 +2,342 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saac Labs · Jogos e apps independentes</title>
-<meta name="description" content="Saac Labs: estúdio independente brasileiro de jogos e apps. Conheça o Necro Vanguard, shmup 3D para Android.">
-<meta property="og:title" content="Saac Labs">
-<meta property="og:description" content="Estúdio independente brasileiro de jogos e apps. Necro Vanguard: shmup 3D para Android.">
-<meta property="og:image" content="https://saaclabs.github.io/img/hero-trono.webp">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saac Labs · Estúdio independente de jogos</title>
+<meta name="description" content="Saac Labs é um estúdio independente brasileiro. Veja os filmes e baixe grátis o Necro Vanguard, shmup 3D para Android.">
+<meta name="theme-color" content="#08080b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Saac Labs">
+<meta property="og:title" content="Saac Labs · Mundos enormes, no seu bolso">
+<meta property="og:description" content="Estúdio independente brasileiro. Veja os filmes e baixe grátis o Necro Vanguard.">
+<meta property="og:image" content="https://saaclabs.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://saaclabs.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://saaclabs.github.io/">
 <link rel="icon" href="favicon.png">
-<style>
-  @font-face { font-family: "Orbitron"; src: url("fonts/Orbitron.ttf") format("truetype"); font-weight: 400 900; font-display: swap; }
-  @font-face { font-family: "Exo 2"; src: url("fonts/Exo2.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
-
-  :root {
-    --bg: #05070c; --panel: #0c111a; --line: #1d2736; --text: #e6ebf2; --dim: #8a96a8;
-    --gold: #f4c04e; --gold2: #ffde8a; --cyan: #5fd8ff; --green: #8cff5a;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--text); font-family: "Exo 2", system-ui, sans-serif;
-         font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-  a { color: var(--cyan); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-
-  /* idioma: o texto em inglês só aparece com <html class="en"> */
-  /* (não usar só ".en": a própria <html class="en"> casava com a regra e a página inteira sumia em inglês) */
-  html:not(.en) .en { display: none; }
-  html.en .pt { display: none; }
-
-  /* topo */
-  nav { position: absolute; inset: 0 0 auto 0; z-index: 5; }
-  nav .wrap { display: flex; align-items: center; gap: 28px; height: 76px; }
-  .brand { display: flex; align-items: center; gap: 12px; font-family: Orbitron; font-weight: 800; letter-spacing: .14em;
-           color: var(--text); font-size: 15px; }
-  .brand:hover { text-decoration: none; }
-  .brand svg { width: 34px; height: 34px; }
-  nav .links { margin-left: auto; display: flex; gap: 26px; align-items: center; font-size: 15px; }
-  nav .links a { color: var(--dim); }
-  nav .links a:hover { color: var(--text); text-decoration: none; }
-  .lang { font-family: Orbitron; font-size: 12px; letter-spacing: .1em; border: 1px solid var(--line); border-radius: 20px;
-          padding: 5px 12px; color: var(--text) !important; cursor: pointer; background: rgba(255,255,255,.03); }
-
-  /* abertura */
-  .hero { position: relative; min-height: min(88vh, 780px); display: flex; align-items: center; overflow: hidden; }
-  /* imagem nítida (captura 2560 px do jogo, o Trono à direita); o texto fica à esquerda, sobre o escuro */
-  .hero::before { content: ""; position: absolute; inset: 0 0 0 20%; background: #05070c url("img/hero-trono.webp") right 2% center / auto 96% no-repeat; }
-  .hero::after { content: ""; position: absolute; inset: 0;
-                 background: linear-gradient(to right, rgba(5,7,12,.96) 0%, rgba(5,7,12,.82) 32%, rgba(5,7,12,.25) 62%, rgba(5,7,12,0) 80%),
-                             linear-gradient(to bottom, rgba(5,7,12,.6), rgba(5,7,12,0) 22%, rgba(5,7,12,0) 70%, var(--bg)); }
-  .hero .wrap { position: relative; z-index: 2; text-align: left; padding-top: 60px; width: 100%; }
-  .hero .lead { margin-left: 0; max-width: 520px; }
-  .kicker { font-family: Orbitron; font-size: 13px; letter-spacing: .38em; color: var(--gold2); text-transform: uppercase; }
-  h1 { font-family: Orbitron; font-weight: 900; font-size: clamp(40px, 6.2vw, 86px); letter-spacing: .08em; line-height: 1;
-       margin: 14px 0 18px; color: #fff;
-       text-shadow: 0 0 24px rgba(244,192,78,.45), 0 0 70px rgba(244,192,78,.25); }
-  h1 span { color: var(--gold); }
-  .lead { font-size: clamp(18px, 2.3vw, 22px); color: #cfd7e3; max-width: 640px; margin: 0 auto 34px; }
-  .btn { display: inline-flex; align-items: center; gap: 10px; font-family: Orbitron; font-weight: 700; font-size: 14px;
-         letter-spacing: .12em; padding: 15px 28px; border-radius: 6px; color: #120a00; background: var(--gold);
-         box-shadow: 0 0 28px rgba(244,192,78,.35); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
-  .btn:hover { text-decoration: none; background: var(--gold2); }
-  .btn.ghost { background: transparent; color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
-  .btn.ghost:hover { background: rgba(244,192,78,.12); }
-
-  /* seções */
-  section { padding: 96px 0; }
-  .label { font-family: Orbitron; font-size: 12px; letter-spacing: .34em; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; }
-  h2 { font-family: Orbitron; font-weight: 800; font-size: clamp(28px, 4vw, 42px); letter-spacing: .04em; margin: 0 0 18px; line-height: 1.15; }
-
-  /* jogo */
-  .game { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
-  .game-head { display: flex; gap: 18px; align-items: center; margin-bottom: 18px; }
-  .game-head img { width: 84px; height: 84px; border-radius: 20px; box-shadow: 0 0 0 1px var(--line), 0 10px 30px rgba(0,0,0,.5); }
-  .game-head h2 { margin: 0; }
-  .game-head h2.logo img { width: min(340px, 58vw); height: auto; border-radius: 0; box-shadow: none; display: block;
-                           filter: drop-shadow(0 0 18px rgba(120,255,60,.25)); }
-  .genre { color: var(--dim); font-size: 15px; }
-  .feats { list-style: none; padding: 0; margin: 22px 0 28px; display: grid; gap: 12px; }
-  .feats li { padding-left: 30px; position: relative; color: #d3dae5; }
-  .feats li::before { content: ""; position: absolute; left: 4px; top: .55em; width: 10px; height: 10px; background: var(--green);
-                      transform: rotate(45deg); box-shadow: 0 0 10px var(--green); }
-  .badge { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--line); background: var(--panel);
-           padding: 10px 18px; border-radius: 8px; font-family: Orbitron; font-size: 13px; letter-spacing: .1em; }
-  .badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px var(--gold);
-             animation: pulse 1.6s ease-in-out infinite; }
-  @keyframes pulse { 50% { opacity: .35; } }
-
-  /* celulares em leque */
-  .phones { position: relative; height: 620px; }
-  .phone { position: absolute; width: 270px; aspect-ratio: 9/16; border-radius: 26px; overflow: hidden; background: #000;
-           box-shadow: 0 0 0 2px #232d3c, 0 0 0 7px #0b0f16, 0 0 0 8px #232d3c, 0 30px 60px rgba(0,0,0,.7); }
-  .phone img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .phone.a { left: 50%; top: 40px; transform: translateX(-50%); z-index: 3; }
-  .phone.b { left: 50%; top: 80px; transform: translateX(-104%) rotate(-7deg) scale(.86); z-index: 2; filter: brightness(.7); }
-  .phone.c { left: 50%; top: 80px; transform: translateX(4%) rotate(7deg) scale(.86); z-index: 2; filter: brightness(.7); }
-
-  /* faixa de capturas */
-  .strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 64px; }
-  .strip img { width: 100%; aspect-ratio: 9/16; object-fit: cover; border-radius: 12px; border: 1px solid var(--line);
-               transition: transform .25s, border-color .25s; }
-  .strip img:hover { transform: translateY(-6px); border-color: var(--gold); }
-
-  /* sobre */
-  .about { background: linear-gradient(180deg, var(--bg), #0a0f18 30%, var(--bg)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 36px; }
-  .pillar { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 26px; }
-  .pillar h3 { font-family: Orbitron; font-size: 15px; letter-spacing: .08em; margin: 0 0 8px; color: var(--gold2); }
-  .pillar p { margin: 0; color: var(--dim); }
-
-  /* rodapé */
-  footer { padding: 54px 0 64px; color: var(--dim); font-size: 15px; }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 18px 34px; align-items: center; }
-  footer .brand { font-size: 13px; }
-  footer .sp { flex: 1; }
-
-  @media (max-width: 900px) {
-    .game { grid-template-columns: 1fr; gap: 24px; }
-    .phones { height: 470px; }
-    .phone { width: 210px; }
-    .phone.a { top: 20px; } .phone.b, .phone.c { top: 50px; }
-    .strip { grid-template-columns: repeat(3, 1fr); }
-    .pillars { grid-template-columns: 1fr; }
-    nav .links a:not(.lang) { display: none; }
-    section { padding: 64px 0; }
-    .kicker { letter-spacing: .22em; }
-    .hero::before { left: 0; background-position: 62% 40%; background-size: cover; }
-    .hero::after { background: linear-gradient(to bottom, rgba(5,7,12,.55), rgba(5,7,12,.55) 45%, rgba(5,7,12,.85) 75%, var(--bg)); }
-  }
-</style>
-<script>
-  // escolhe o idioma pelo navegador (ou pela escolha salva)
-  // (alguns navegadores bloqueiam o localStorage: sem ele, só não lembra a escolha)
-  (function () {
-    try {
-      var s = null;
-      try { s = localStorage.getItem("lang"); } catch (e) {}
-      var en = s ? s === "en" : !/^pt/i.test(navigator.language || "pt");
-      if (en) document.documentElement.classList.add("en");
-    } catch (e) {}
-  })();
-  function toggleLang() {
-    var en = document.documentElement.classList.toggle("en");
-    document.documentElement.lang = en ? "en" : "pt-BR";
-    try { localStorage.setItem("lang", en ? "en" : "pt"); } catch (e) {}
-  }
+<link rel="preload" as="font" href="fonts/Archivo.woff2" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Saac Labs","url":"https://saaclabs.github.io/","email":"saaclabs.contato@gmail.com","logo":"https://saaclabs.github.io/favicon.png"}
 </script>
+<script>
+  // idioma: escolha salva ou o do navegador. O inglês liga <html class="en">
+  (function () {
+    var s = null;
+    try { s = localStorage.getItem("nv_lang") || localStorage.getItem("lang"); } catch (e) {}
+    if (s ? s === "en" : !/^pt/i.test(navigator.language || "pt")) { document.documentElement.className = "en"; document.documentElement.lang = "en"; }
+  })();
+</script>
+<style>
+@font-face { font-family: Archivo; src: url(fonts/Archivo.woff2) format("woff2"); font-weight: 400 900; font-stretch: 100% 125%; font-display: swap; }
+@font-face { font-family: Orbitron; src: url(fonts/Orbitron.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+:root { --bg: #08080b; --up: #121217; --line: #2a2932; --w: #f5f1e8; --dim: #a9a5b0; --gold: #f4c04e; --pad: clamp(20px, 4.4vw, 72px); --ease: cubic-bezier(.2,.8,.2,1); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--w); font: 400 17px/1.6 Archivo, system-ui, sans-serif; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+html:not(.en) .en, html.en .pt { display: none !important; }
+a { color: inherit; }
+img, video { display: block; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+h1, h2 { font-weight: 800; font-stretch: 125%; letter-spacing: -.025em; line-height: 1.02; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(32px, 5vw, 68px); }
+p { margin: 0; text-wrap: pretty; }
+section { padding: clamp(84px, 11vw, 168px) var(--pad) 0; }
+
+/* botões */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 11px; min-height: 56px; padding: 0 26px; font-weight: 700; font-stretch: 110%; font-size: 16px; text-decoration: none; border-radius: 4px; transition: background .2s, color .2s, box-shadow .2s; }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn.go { background: var(--gold); color: #171003; }
+.btn.go:hover { background: #ffd883; }
+.btn.line { box-shadow: inset 0 0 0 1.5px rgba(245,241,232,.45); background: rgba(8,8,11,.35); }
+.btn.line:hover { box-shadow: inset 0 0 0 1.5px var(--w); background: rgba(245,241,232,.1); }
+
+/* topo */
+.top { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; gap: 30px; padding: 0 var(--pad); height: 72px; transition: background .3s; }
+.top.on { background: rgba(8,8,11,.92); }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font: 800 15px Orbitron, sans-serif; letter-spacing: .13em; white-space: nowrap; }
+.brand svg { width: 34px; height: 34px; }
+.top nav { margin-left: auto; display: flex; gap: 30px; font-weight: 600; font-size: 15px; }
+.top nav a { text-decoration: none; opacity: .82; padding: 10px 0; }
+.top nav a:hover { opacity: 1; color: var(--gold); }
+.lang { min-width: 44px; height: 44px; font-weight: 700; font-size: 14px; text-align: center; border-radius: 4px; box-shadow: inset 0 0 0 1.5px rgba(245,241,232,.35); }
+.lang:hover { box-shadow: inset 0 0 0 1.5px var(--w); }
+
+/* abertura: cinco quadros de cinema, em corte diagonal; o que está sob o mouse abre */
+.hero { position: relative; height: 100svh; min-height: 620px; max-height: 1200px; padding: 0; overflow: hidden; background: #000; }
+.reel { --sl: 90px; position: absolute; inset: 0 calc(var(--sl) * -1); display: flex; }
+.cut { position: relative; flex: 1 1 0; min-width: 0; margin-right: calc(var(--sl) * -1 + 5px); overflow: hidden; clip-path: polygon(var(--sl) 0, 100% 0, calc(100% - var(--sl)) 100%, 0 100%); transition: flex-grow .8s var(--ease); animation: open 1.1s var(--ease) backwards; }
+.cut:nth-child(2) { animation-delay: .08s } .cut:nth-child(3) { animation-delay: .16s } .cut:nth-child(4) { animation-delay: .24s } .cut:nth-child(5) { animation-delay: .32s }
+@keyframes open { from { clip-path: polygon(var(--sl) 0, var(--sl) 0, 0 100%, 0 100%); } }
+.cut video { position: absolute; left: 50%; top: 0; height: 100%; width: max(100%, 56.25svh); min-width: 100%; transform: translateX(-50%); object-fit: cover; object-position: 50% 30%; }
+.cut b { position: absolute; right: calc(var(--sl) * .72 + 22px); top: 96px; font-weight: 700; font-size: 15px; opacity: 0; transition: opacity .3s; text-shadow: 0 1px 10px #000, 0 0 3px #000; white-space: nowrap; }
+.hero .one { display: none; }
+.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(8,8,11,.72) 0, transparent 130px, transparent 38%, rgba(8,8,11,.82) 74%, var(--bg) 98%); }
+.say { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: clamp(30px, 6vh, 72px); display: grid; grid-template-columns: 1fr auto; gap: 24px 60px; align-items: end; pointer-events: none; }
+.say > * { pointer-events: auto; }
+.say h1 { font-size: clamp(44px, 7.2vw, 116px); line-height: .94; pointer-events: none; }
+.say p { max-width: 38em; margin-top: 22px; font-size: clamp(16px, 1.35vw, 20px); color: #ddd8e0; }
+.say .acts { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (hover: hover) and (min-width: 901px) {
+  .reel:hover .cut:hover { flex-grow: 2.1; }
+  .cut:hover b, .cut:focus-visible b { opacity: 1; }
+}
+@media (max-width: 1180px) { .say { grid-template-columns: 1fr; } }
+@media (max-width: 900px), (max-aspect-ratio: 1/1) {
+  .reel { display: none; }
+  .hero .one { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+}
+
+/* filmes */
+.films .hd { display: flex; justify-content: space-between; align-items: end; gap: 24px 60px; flex-wrap: wrap; }
+.films .hd p { max-width: 30em; color: var(--dim); }
+.row { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 1.8vw, 30px); margin-top: clamp(34px, 4.4vw, 64px); }
+.film { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; position: relative; width: 100%; }
+.film .fr { position: relative; display: block; aspect-ratio: 9/14; overflow: hidden; background: #000; border-radius: 4px; }
+.film .fr > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease), opacity .5s; }
+.film video { opacity: 0; }
+.film.live video { opacity: 1; }
+.film:hover img { transform: scale(1.04); }
+.film .pl { inset: auto auto 16px 16px; width: 54px; height: 54px; border-radius: 50%; background: var(--w); color: #0b0b0e; display: grid; place-items: center; transition: background .2s, transform .3s var(--ease); }
+.film:hover .pl { background: var(--gold); transform: scale(1.1); }
+.film .pl svg { width: 20px; height: 20px; margin-left: 3px; }
+.film .tm { inset: auto 16px 28px auto; width: auto; height: auto; font-weight: 700; font-size: 15px; text-shadow: 0 1px 8px #000; font-variant-numeric: tabular-nums; }
+.film .fr::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.6)); pointer-events: none; }
+.film .fr .pl, .film .fr .tm { z-index: 1; }
+.film strong { display: block; margin-top: 18px; font-weight: 800; font-stretch: 118%; font-size: clamp(19px, 1.7vw, 26px); line-height: 1.12; letter-spacing: -.01em; }
+.film span.tx { display: block; margin-top: 7px; color: var(--dim); font-size: 16px; line-height: 1.5; }
+.note { margin-top: 30px; color: var(--dim); font-size: 15px; }
+@media (max-width: 900px) {
+  .row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-left: calc(var(--pad) * -1); margin-right: calc(var(--pad) * -1); padding: 0 var(--pad); scroll-padding: var(--pad); scrollbar-width: none; }
+  .row::-webkit-scrollbar { display: none; }
+  .film { flex: 0 0 min(300px, 76vw); scroll-snap-align: start; }
+}
+
+/* o jogo */
+.game { padding-left: 0; padding-right: 0; }
+.key { position: relative; min-height: min(56.25vw, 940px); display: grid; place-items: center; overflow: hidden; background: #050608 url(necro-vanguard/img/hero_h.webp) center / cover; }
+.key::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--bg), transparent 22%, transparent 76%, var(--bg)), radial-gradient(ellipse 34% 60% at 50% 50%, rgba(5,6,8,.82), transparent); }
+.key .in { position: relative; z-index: 1; width: min(500px, 100% - 40px); text-align: center; }
+.key .in img { width: min(460px, 78vw); height: auto; margin: 0 auto 8px; }
+.key .in h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.key .in p { color: #e4e0e6; margin-bottom: 26px; }
+.key .acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+@media (max-width: 900px) {
+  .key { display: block; place-items: normal; background: none; min-height: 0; }
+  .key::before { content: ""; display: block; aspect-ratio: 1/1.12; background: url(necro-vanguard/img/hero_v.webp) center 22% / cover; }
+  .key::after { inset: 0 0 auto; height: auto; aspect-ratio: 1/1.12; background: linear-gradient(180deg, var(--bg), transparent 20%, transparent 58%, var(--bg)); }
+  .key .in { margin: -74px auto 0; }
+  .key .acts .btn { width: 100%; }
+}
+.play { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(36px, 6vw, 110px); align-items: center; padding: clamp(50px, 6vw, 90px) var(--pad) 0; }
+.play h3 { font-weight: 800; font-stretch: 120%; font-size: clamp(25px, 2.9vw, 42px); line-height: 1.08; letter-spacing: -.02em; margin: 0 0 18px; text-wrap: balance; }
+.play p { color: #cfcbd4; max-width: 32em; }
+.news { margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--line); }
+.news b { font-weight: 700; color: var(--gold); }
+.news ul { list-style: none; margin: 10px 0 0; padding: 0; color: #cfcbd4; font-size: 16px; }
+.news li { padding: 5px 0; }
+.scr { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 1.2vw, 20px); }
+.scr video { width: 100%; height: auto; aspect-ratio: 9/16; object-fit: cover; border-radius: clamp(10px, 1.4vw, 22px); background: #000; box-shadow: 0 0 0 1px var(--line); }
+.scr video:nth-child(2) { transform: translateY(-26px); }
+@media (max-width: 900px) { .play { grid-template-columns: 1fr; } .scr video:nth-child(2) { transform: none; } }
+
+/* estúdio */
+.studio { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px clamp(40px, 7vw, 130px); align-items: start; }
+.studio .tx p { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.55; color: #dcd8e0; }
+.studio dl { margin: 40px 0 0; }
+.studio dl div { padding: 20px 0; border-top: 1px solid var(--line); }
+.studio dt { font-weight: 700; font-stretch: 110%; font-size: 18px; }
+.studio dd { margin: 4px 0 0; color: var(--dim); }
+@media (max-width: 900px) { .studio { grid-template-columns: 1fr; } }
+
+/* contato e rodapé */
+footer { padding: clamp(90px, 11vw, 160px) var(--pad) calc(34px + env(safe-area-inset-bottom)); }
+.mail { display: inline-block; margin-top: 16px; font-weight: 800; font-stretch: 112%; letter-spacing: -.02em; font-size: clamp(20px, 4.4vw, 60px); line-height: 1.1; text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .16em; text-decoration-color: var(--gold); }
+.mail:hover { color: var(--gold); }
+footer > p { color: var(--dim); font-size: 18px; }
+.end { display: flex; flex-wrap: wrap; gap: 12px 30px; align-items: center; margin-top: clamp(60px, 8vw, 110px); padding-top: 26px; border-top: 1px solid var(--line); color: var(--dim); font-size: 15px; }
+.end a { text-decoration: none; padding: 6px 0; } .end a:hover { color: var(--w); }
+.end .brand { color: var(--w); margin-right: auto; font-size: 13px; }
+
+/* player */
+dialog { width: 100%; height: 100%; max-width: none; max-height: none; padding: 0; border: 0; background: transparent; color: var(--w); }
+dialog::backdrop { background: rgba(4,4,6,.95); }
+dialog .bx { position: fixed; inset: 0; display: grid; place-items: center; padding: 16px; }
+dialog video { height: min(100svh - 32px, 177vw - 56px); aspect-ratio: 9/16; max-width: 100%; background: #000; border-radius: 6px; }
+dialog .x { position: fixed; top: max(14px, env(safe-area-inset-top)); right: 14px; width: 48px; height: 48px; border-radius: 50%; background: rgba(8,8,11,.75); box-shadow: inset 0 0 0 1.5px var(--w); display: grid; place-items: center; }
+dialog .x svg { width: 20px; height: 20px; }
+
+@media (max-width: 760px) {
+  .top { height: 62px; } .top nav { display: none; } .top .lang { margin-left: auto; }
+  .say .acts .btn { flex: 1 1 100%; }
+  .say { bottom: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+</style>
 </head>
 <body>
 
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#">
-      <svg viewBox="0 0 40 40" aria-hidden="true">
-        <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="none" stroke="#f4c04e" stroke-width="2.5"/>
-        <polygon points="20,9 30,14.5 30,25.5 20,31 10,25.5 10,14.5" fill="rgba(244,192,78,.16)"/>
-        <path d="M25 15.5 Q20 12 15.5 15 Q13.5 18 18 19.6 L22 20.6 Q26.5 22 24.5 25 Q20 28 15 24.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
-      </svg>
-      SAAC LABS
-    </a>
-    <div class="links">
-      <a href="#jogos"><span class="pt">Jogos</span><span class="en">Games</span></a>
-      <a href="#sobre"><span class="pt">Sobre</span><span class="en">About</span></a>
-      <a href="#contato"><span class="pt">Contato</span><span class="en">Contact</span></a>
-      <a class="lang" onclick="toggleLang()" role="button"><span class="pt">EN</span><span class="en">PT</span></a>
-    </div>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="wrap">
-    <div class="kicker"><span class="pt">Estúdio independente · Brasil</span><span class="en">Independent studio · Brazil</span></div>
-    <h1>SAAC <span>LABS</span></h1>
-    <p class="lead">
-      <span class="pt">Jogos curtos, intensos e caprichados para o seu celular, e apps que resolvem a vida.</span>
-      <span class="en">Short, intense, handcrafted games for your phone, and apps that make life easier.</span>
-    </p>
-    <a class="btn" href="#jogos"><span class="pt">CONHEÇA NOSSO JOGO</span><span class="en">MEET OUR GAME</span> ↓</a>
-  </div>
+<header class="top" id="top">
+  <a class="brand" href="#" aria-label="Saac Labs">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="none" stroke="#f4c04e" stroke-width="2.5"/><polygon points="20,9 30,14.5 30,25.5 20,31 10,25.5 10,14.5" fill="rgba(244,192,78,.16)"/><path d="M25 15.5 Q20 12 15.5 15 Q13.5 18 18 19.6 L22 20.6 Q26.5 22 24.5 25 Q20 28 15 24.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+    SAAC LABS
+  </a>
+  <nav>
+    <a href="#filmes"><span class="pt">Filmes</span><span class="en">Films</span></a>
+    <a href="#jogo">Necro Vanguard</a>
+    <a href="#estudio"><span class="pt">Estúdio</span><span class="en">Studio</span></a>
+    <a href="#contato"><span class="pt">Contato</span><span class="en">Contact</span></a>
+  </nav>
+  <button class="lang" id="lang" aria-label="Mudar idioma / Change language"><span class="pt">EN</span><span class="en">PT</span></button>
 </header>
 
-<section id="jogos">
-  <div class="wrap">
-    <div class="game">
-      <div>
-        <div class="label"><span class="pt">Primeiro lançamento</span><span class="en">First release</span></div>
-        <div class="game-head">
-          <img src="img/necro-icon.webp" alt="Necro Vanguard">
-          <div>
-            <h2 class="logo"><img src="img/necro-logo.webp" alt="Necro Vanguard"></h2>
-            <div class="genre"><span class="pt">Shmup 3D · Ação · Android</span><span class="en">3D shmup · Action · Android</span></div>
-          </div>
-        </div>
-        <p class="pt">Pilote naves de combate contra uma frota de máquinas e criaturas que tomou dez planetas. Desvie de chuvas de
-          balas, monte o seu arsenal e derrube chefes gigantes, cada um com seu próprio jeito de lutar.</p>
-        <p class="en">Pilot combat ships against a fleet of machines and creatures that has taken ten planets. Dodge bullet storms,
-          build your arsenal and take down giant bosses, each with its own way to fight.</p>
-        <ul class="feats">
-          <li><span class="pt">10 planetas com chefes gigantes, sub-chefes e guardiões</span><span class="en">10 planets with giant bosses, midbosses and guardians</span></li>
-          <li><span class="pt">7 naves, cada uma com tiro, armas exclusivas e peças para melhorar</span><span class="en">7 ships, each with its own gun, exclusive weapons and upgradeable parts</span></li>
-          <li><span class="pt">Modo Abismo: ondas sem fim e ranking online</span><span class="en">Abyss mode: endless waves and an online ranking</span></li>
-          <li><span class="pt">Explore a superfície de cada planeta até o covil do chefe</span><span class="en">Explore each planet's surface all the way to the boss lair</span></li>
-          <li><span class="pt">Três dificuldades e estrelas para quem quer 100%</span><span class="en">Three difficulties and stars for completionists</span></li>
-          <li><span class="pt">Progresso salvo na nuvem pelo Google Play Games</span><span class="en">Progress saved to the cloud with Google Play Games</span></li>
-          <li><span class="pt">Gratuito. Anúncios só quando você escolhe assistir</span><span class="en">Free. Ads only when you choose to watch</span></li>
-        </ul>
-        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px">
-          <a class="btn" href="necro-vanguard/"><span class="pt">CONHEÇA O JOGO</span><span class="en">SEE THE GAME</span> →</a>
-          <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.saaclabs.necrovanguard&amp;referrer=utm_source%3Dsaaclabs_site" target="_blank" rel="noopener"><span class="pt">BAIXAR NA GOOGLE PLAY</span><span class="en">GET IT ON GOOGLE PLAY</span></a>
-        </div>
-      </div>
-      <div class="phones" aria-hidden="true">
-        <div class="phone b"><img src="img/medusas.webp" alt=""></div>
-        <div class="phone c"><img src="img/abismo-ondas.webp" alt=""></div>
-        <div class="phone a"><img src="img/trono.webp" alt=""></div>
-      </div>
+<main>
+<section class="hero">
+  <div class="reel" id="reel">
+    <button class="cut" data-film="columbina" aria-label="Columbina"><video muted loop playsinline preload="none" poster="img/p_columbina.webp" data-src="video/loop_columbina.mp4"></video><b>Columbina</b></button>
+    <button class="cut" data-film="acordou" aria-label="Ela acordou / She woke up"><video muted loop playsinline preload="none" poster="img/p_vesper.webp" data-src="video/loop_vesper.mp4"></video><b><span class="pt">Ela acordou</span><span class="en">She woke up</span></b></button>
+    <button class="cut" data-film="nave" aria-label="A última nave / The last ship"><video muted loop playsinline preload="none" poster="img/p_kyra.webp" data-src="video/loop_kyra.mp4"></video><b><span class="pt">A última nave</span><span class="en">The last ship</span></b></button>
+    <button class="cut" data-film="acordou" aria-label="Ela acordou / She woke up"><video muted loop playsinline preload="none" poster="img/p_soberano.webp" data-src="video/loop_soberano.mp4"></video><b><span class="pt">Ela acordou</span><span class="en">She woke up</span></b></button>
+    <button class="cut" data-film="argos" aria-label="Argos"><video muted loop playsinline preload="none" poster="img/p_argos.webp" data-src="video/loop_argos.mp4"></video><b>Argos</b></button>
+  </div>
+  <video class="one" id="one" muted loop playsinline preload="none" poster="img/p_argos.webp" data-src="video/abertura_v.mp4"></video>
+  <div class="say">
+    <div>
+      <h1><span class="pt">Mundos enormes,<br>no seu bolso.</span><span class="en">Huge worlds,<br>in your pocket.</span></h1>
+      <p><span class="pt">Somos a Saac Labs, um estúdio independente brasileiro. Nosso primeiro jogo é o Necro Vanguard, grátis para Android.</span><span class="en">We are Saac Labs, an independent studio from Brazil. Our first game is Necro Vanguard, free on Android.</span></p>
     </div>
-
-    <div class="strip">
-      <img src="img/trono.webp" alt="O Trono, chefe final" loading="lazy">
-      <img src="img/medusas.webp" alt="Medusas do abismo" loading="lazy">
-      <img src="img/ossario.webp" alt="Ossário, nave de prêmio" loading="lazy">
-      <img src="img/mariposa.webp" alt="Supremo da Mariposa" loading="lazy">
-      <img src="img/planeta-medusas.webp" alt="Superfície do planeta" loading="lazy">
-      <img src="img/hangar-ossario.webp" alt="Hangar" loading="lazy">
+    <div class="acts">
+      <a class="btn go store" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3v18l15-9z"/></svg><span class="pt">Baixar na Google Play</span><span class="en">Get it on Google Play</span></a>
+      <a class="btn line" href="#filmes"><span class="pt">Ver os filmes</span><span class="en">Watch the films</span></a>
     </div>
   </div>
 </section>
 
-<section id="sobre" class="about">
-  <div class="wrap">
-    <div class="label"><span class="pt">Sobre</span><span class="en">About</span></div>
-    <h2><span class="pt">Um laboratório de ideias jogáveis</span><span class="en">A lab of playable ideas</span></h2>
-    <p class="pt" style="max-width:720px;color:#c9d1dc">A Saac Labs é um estúdio independente do Brasil. Fazemos jogos para jogar em
-      qualquer lugar, com cuidado em cada nave, chefe e efeito, e apps simples que fazem bem o que prometem.</p>
-    <p class="en" style="max-width:720px;color:#c9d1dc">Saac Labs is an independent studio from Brazil. We make games to play anywhere,
-      with care put into every ship, boss and effect, and simple apps that do what they promise.</p>
-    <div class="pillars">
-      <div class="pillar">
-        <h3><span class="pt">PARTIDAS CURTAS</span><span class="en">SHORT SESSIONS</span></h3>
-        <p><span class="pt">Diversão de verdade em poucos minutos, no ônibus ou na fila.</span><span class="en">Real fun in a few minutes, on the bus or in line.</span></p>
-      </div>
-      <div class="pillar">
-        <h3><span class="pt">JOGO JUSTO</span><span class="en">FAIR PLAY</span></h3>
-        <p><span class="pt">Sem pagar para vencer. Anúncios só se você quiser uma recompensa.</span><span class="en">No pay-to-win. Ads only if you want a reward.</span></p>
-      </div>
-      <div class="pillar">
-        <h3><span class="pt">SUA PRIVACIDADE</span><span class="en">YOUR PRIVACY</span></h3>
-        <p><span class="pt">Sem cadastro. O seu progresso fica só no seu aparelho.</span><span class="en">No sign-up. Your progress stays on your device.</span></p>
+<section class="films" id="filmes">
+  <div class="hd">
+    <h2><span class="pt">Quatro filmes,<br>um universo morto</span><span class="en">Four films,<br>one dead universe</span></h2>
+    <p><span class="pt">Meio minuto cada. As cenas animadas contam a história; as batalhas foram gravadas dentro do jogo.</span><span class="en">Half a minute each. The animated scenes tell the story; the battles were recorded inside the game.</span></p>
+  </div>
+  <div class="row" id="films"></div>
+  <p class="note en">The films are in Portuguese. <button data-film="trailer" style="text-decoration:underline;text-underline-offset:.2em">Watch the trailer in English</button></p>
+</section>
+
+<section class="game" id="jogo">
+  <div class="key">
+    <div class="in">
+      <h2>Necro Vanguard</h2>
+      <img src="necro-vanguard/img/necro-logo.webp" alt="Necro Vanguard" width="900" height="453" loading="lazy">
+      <p><span class="pt">A frota caiu e só restou uma nave, feita com os destroços das outras. Pilote a Vanguarda por dez planetas e derrube os chefes que os tomaram.</span><span class="en">The fleet has fallen and one ship remains, built from the wreckage of the others. Fly the Vanguard across ten planets and take down the bosses that hold them.</span></p>
+      <div class="acts">
+        <a class="btn go" href="necro-vanguard/"><span class="pt">Conhecer o jogo</span><span class="en">Explore the game</span></a>
+        <button class="btn line" data-film="trailer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3v18l15-9z"/></svg><span class="pt">Ver o trailer</span><span class="en">Watch the trailer</span></button>
       </div>
     </div>
   </div>
+  <div class="play">
+    <div>
+      <h3><span class="pt">E assim é na sua mão</span><span class="en">And this is how it plays</span></h3>
+      <p><span class="pt">Um dedo pilota. A nave atira sozinha e você cuida do resto: desviar, soltar os poderes e quebrar o chefe peça por peça. São sete naves para montar, dez chefes, quatro titãs e um ranking mundial.</span><span class="en">One finger flies the ship. It shoots on its own and you handle the rest: dodging, firing your powers and breaking the boss piece by piece. Seven ships to build, ten bosses, four titans and a global ranking.</span></p>
+      <div class="news" id="news" hidden><b id="nv"></b><ul id="nl"></ul></div>
+    </div>
+    <div class="scr">
+      <video muted loop playsinline preload="none" poster="img/jogo_2.webp" data-src="video/jogo_2.mp4"></video>
+      <video muted loop playsinline preload="none" poster="img/jogo_1.webp" data-src="video/jogo_1.mp4"></video>
+      <video muted loop playsinline preload="none" poster="img/jogo_3.webp" data-src="video/jogo_3.mp4"></video>
+    </div>
+  </div>
 </section>
+
+<section class="studio" id="estudio">
+  <h2><span class="pt">Um laboratório de ideias jogáveis</span><span class="en">A lab of playable ideas</span></h2>
+  <div class="tx">
+    <p><span class="pt">Fazemos jogos para jogar em qualquer lugar, com cuidado em cada nave, chefe e efeito. Cada um precisa divertir nos primeiros segundos e ainda surpreender um mês depois.</span><span class="en">We make games to play anywhere, with care put into every ship, boss and effect. Each one has to be fun in the first seconds and still surprise you a month later.</span></p>
+    <dl>
+      <div><dt><span class="pt">Partidas curtas</span><span class="en">Short sessions</span></dt><dd><span class="pt">Cabe no ônibus, na fila ou antes de dormir.</span><span class="en">They fit in a bus ride, a queue or the minutes before bed.</span></dd></div>
+      <div><dt><span class="pt">Anúncio só se você quiser</span><span class="en">Ads only if you want them</span></dt><dd><span class="pt">Nada interrompe a partida. Você assiste apenas quando quer a recompensa.</span><span class="en">Nothing interrupts your run. You watch one only when you want the reward.</span></dd></div>
+      <div><dt><span class="pt">Sem cadastro</span><span class="en">No sign-up</span></dt><dd><span class="pt">Instale e jogue, sem criar conta nem senha. O progresso pode ser salvo no Google Play Games.</span><span class="en">Install and play, with no account or password to create. Progress can be saved to Google Play Games.</span></dd></div>
+    </dl>
+  </div>
+</section>
+</main>
 
 <footer id="contato">
-  <div class="wrap">
+  <p><span class="pt">Imprensa, parcerias ou só para falar do jogo:</span><span class="en">Press, partnerships or just to talk about the game:</span></p>
+  <a class="mail" href="mailto:saaclabs.contato@gmail.com">saaclabs.contato<wbr>@gmail.com</a>
+  <div class="end">
     <span class="brand">SAAC LABS</span>
-    <a href="mailto:saaclabs.contato@gmail.com">saaclabs.contato@gmail.com</a>
-    <span class="sp"></span>
-    <a href="privacidade.html"><span class="pt">Política de Privacidade</span><span class="en">Privacy Policy</span></a>
-    <a href="termos.html"><span class="pt">Termos de Serviço</span><span class="en">Terms of Service</span></a>
+    <a href="privacidade.html"><span class="pt">Privacidade</span><span class="en">Privacy</span></a>
+    <a href="termos.html"><span class="pt">Termos</span><span class="en">Terms</span></a>
+    <a href="excluir-dados.html"><span class="pt">Excluir dados</span><span class="en">Delete data</span></a>
     <span>© 2026 Saac Labs</span>
   </div>
 </footer>
 
+<dialog id="dlg" aria-label="Vídeo"><div class="bx"><video id="pv" controls playsinline></video></div><button class="x" id="px" aria-label="Fechar / Close"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></dialog>
+
+<script>
+const NV = "necro-vanguard/", $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const isEn = () => document.documentElement.classList.contains("en");
+// [vídeo, capa, prévia muda, duração, título pt/en, texto pt/en]
+const FILMS = {
+  nave: ["film_ultima_nave", "film_ultima_nave", "kyra", "0:31", "A última nave", "The last ship", "A frota caiu. Kyra herda a única nave que sobrou, feita dos mortos.", "The fleet has fallen. Kyra inherits the only ship left, made from the dead."],
+  acordou: ["film_ela_acordou", "film_ela_acordou", "vesper", "0:38", "Ela acordou", "She woke up", "Refeita dos destroços, Vésper abre os olhos. A primeira coisa que ela vê é o Soberano.", "Rebuilt from wreckage, Vésper opens her eyes. The first thing she sees is the Sovereign."],
+  argos: ["titan_argos", "film_titan_argos", "argos", "0:28", "Argos", "Argos", "Mil anos sem fechar o olho. E agora ele olha para você.", "A thousand years without closing his eye. Now he is looking at you."],
+  columbina: ["titan_columbina", "film_titan_columbina", "columbina", "0:29", "Columbina", "Columbina", "O império morreu e a boneca continua dançando. Alguém puxa os fios.", "The empire died and the doll keeps dancing. Someone is pulling the strings."]
+};
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData);
+const play = v => { if (calm || !v) return; if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); };
+
+$("#films").innerHTML = Object.entries(FILMS).map(([k, f]) => `<button class="film" data-film="${k}">
+  <span class="fr"><img src="${NV}img/${f[1]}.webp" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="video/loop_${f[2]}.mp4"></video>
+  <i class="pl"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 3v18l15-9z"/></svg></i><i class="tm" style="font-style:normal">${f[3]}</i></span>
+  <strong><span class="pt">${f[4]}</span><span class="en">${f[5]}</span></strong><span class="tx"><span class="pt">${f[6]}</span><span class="en">${f[7]}</span></span></button>`).join("");
+
+// loja, idioma e novidades da versão que está no ar
+let ver = null;
+function texts() {
+  const en = isEn();
+  $$(".store").forEach(a => a.href = "https://play.google.com/store/apps/details?id=com.saaclabs.necrovanguard&hl=" + (en ? "en" : "pt_BR") + "&referrer=utm_source%3Dsaaclabs_site");
+  if (!ver) return;
+  $("#nv").textContent = (en ? "New in version " : "Novidades da versão ") + ver.name;
+  $("#nl").replaceChildren(...(ver.notes[en ? "en" : "pt"] || []).map(t => { const l = document.createElement("li"); l.textContent = t; return l; }));
+  $("#news").hidden = false;
+}
+$("#lang").onclick = () => {
+  const en = document.documentElement.classList.toggle("en");
+  document.documentElement.lang = en ? "en" : "pt-BR";
+  try { localStorage.setItem("lang", en ? "en" : "pt"); localStorage.setItem("nv_lang", en ? "en" : "pt"); } catch (e) {}
+  texts();
+};
+fetch(NV + "versao.json").then(r => r.json()).then(j => { if (j.name && j.notes) { ver = j; texts(); } }).catch(() => {});
+texts();
+
+// vídeos de fundo: só carregam e tocam quando estão na tela
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? play(e.target) : e.target.pause()), { threshold: .15 });
+$$(".cut video, .one, .scr video").forEach(v => io.observe(v));
+const hover = matchMedia("(hover: hover) and (pointer: fine)").matches;
+const live = (f, on) => { const v = f.querySelector("video"); if (on && !calm) { play(v); v.onplaying = () => f.classList.add("live"); if (!v.paused && v.readyState > 2) f.classList.add("live"); } else { f.classList.remove("live"); v.onplaying = null; v.pause(); } };
+if (hover) $$(".film").forEach(f => { f.onpointerenter = () => live(f, true); f.onpointerleave = () => live(f, false); });
+else { const fo = new IntersectionObserver(es => es.forEach(e => live(e.target, e.intersectionRatio > .8)), { threshold: [0, .8] }); $$(".film").forEach(f => fo.observe(f)); }
+
+// player
+const dlg = $("#dlg"), pv = $("#pv");
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-film]"); if (!b) return;
+  const k = b.dataset.film, f = FILMS[k];
+  pv.poster = NV + "img/" + (f ? f[1] : "trailer_poster") + ".webp";
+  pv.src = NV + "video/" + (f ? f[0] : isEn() ? "trailer_en" : "trailer_pt") + ".mp4";
+  $$("main video").forEach(v => v.pause());
+  dlg.showModal(); pv.play().catch(() => {});
+});
+const shut = () => { pv.pause(); pv.removeAttribute("src"); pv.load(); dlg.close(); $$(".cut video, .one, .scr video").forEach(v => { io.unobserve(v); io.observe(v); }); };
+$("#px").onclick = shut;
+$(".bx").onclick = e => { if (e.target === e.currentTarget) shut(); };
+dlg.addEventListener("cancel", e => { e.preventDefault(); shut(); });
+
+const bar = () => $("#top").classList.toggle("on", scrollY > innerHeight * .7);
+addEventListener("scroll", bar, { passive: true }); bar();
+</script>
 </body>
 </html>
