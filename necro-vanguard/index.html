@@ -129,9 +129,10 @@ section { position: relative; padding: clamp(70px, 11vw, 130px) 0; }
 
 /* ---------- naves ---------- */
 .fleet { background: radial-gradient(ellipse at 50% 0%, rgba(133,255,82,.07), transparent 60%); }
-.rail { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 34px 20px 26px; margin: 0 -20px; scrollbar-width: none; }
+.rail { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 34px 20px 26px; scroll-padding: 0 20px; scrollbar-width: none; }
 .rail::-webkit-scrollbar { display: none; }
-@media (min-width: 1220px) { .rail { padding-left: calc((100vw - 1180px) / 2); padding-right: calc((100vw - 1180px) / 2); margin: 0 calc((1180px - 100vw) / 2); } }
+@media (min-width: 1220px) { .rail { padding-left: calc((100vw - 1180px) / 2); padding-right: calc((100vw - 1180px) / 2); scroll-padding: 0 calc((100vw - 1180px) / 2); } }
+@media (min-width: 701px) { .rail .ship, .rail .shot { scroll-snap-align: start; } }
 .ship, .boss { font-family: inherit; }
 .ship { --c: var(--g); position: relative; flex: none; width: min(300px, 74vw); aspect-ratio: 9/15; scroll-snap-align: center; cursor: pointer; border: 0; padding: 0; background: #000; color: var(--w); text-align: left;
   --cut: 18px; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
@@ -299,7 +300,7 @@ button.tt:hover img { transform: scale(1.04); }
 
 /* ---------- capturas ---------- */
 .shots .rail { padding-top: 26px; }
-.shot { flex: none; width: min(230px, 56vw); aspect-ratio: 9/16; scroll-snap-align: center; border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 2px rgba(133,255,82,.3), 0 20px 50px rgba(0,0,0,.6); background: #000; }
+.shot { flex: none; width: min(320px, 74vw); aspect-ratio: 9/16; scroll-snap-align: center; border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 2px rgba(133,255,82,.3), 0 20px 50px rgba(0,0,0,.6); background: #000; }
 .shot img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- chamada final ---------- */
@@ -471,9 +472,12 @@ dialog.player .x { position: fixed; top: max(14px, env(safe-area-inset-top)); ri
 
 <!-- CAPTURAS -->
 <section class="shots">
-  <div class="wrap reveal">
-    <div class="kicker" data-i18n="k_shots">Direto do jogo</div>
-    <h2 class="title" data-i18n-html="h_shots">Veja por <em>dentro</em></h2>
+  <div class="wrap fleethead reveal">
+    <div>
+      <div class="kicker" data-i18n="k_shots">Direto do jogo</div>
+      <h2 class="title" data-i18n-html="h_shots">Veja por <em>dentro</em></h2>
+    </div>
+    <div class="railnav"><button class="ch" data-rail="shotrail" data-dir="-1" aria-label="Anterior">◀</button><button class="ch" data-rail="shotrail" data-dir="1" aria-label="Próxima">▶</button></div>
   </div>
   <div class="rail" id="shotrail"></div>
 </section>
@@ -569,7 +573,7 @@ const T = {
     bosses: [["O Coveiro", "Cemitério de Halcyon", "#7cff4f"], ["O Véu", "Frota Fantasma", "#4fffd8"], ["Guindaste-Mãe", "Estaleiro Abandonado", "#ffb34f"],
       ["Medusa-Rainha", "Abismo das Medusas", "#c77dff"], ["A Catedral Viva", "Noite Eterna", "#9fa8ff"], ["Apep", "Necrópole Dourada", "#ffc94f"],
       ["Coração Prismático", "Anéis de Gelo", "#8fe8ff"], ["Hélio", "Coroa Solar", "#ff9a3c"], ["Paradoxo", "A Fenda", "#ff5ce1"], ["Soberano Vex", "Núcleo da Armada", "#ff4f4a"]],
-    trailer: "video/trailer_pt.mp4", shot: "shot_", hl: "pt_BR"
+    trailer: "video/trailer_pt.mp4", shot: "loja_pt_", hl: "pt_BR"
   },
   en: {
     get_short: "Get it", get_small: "Get it free on", get_dock: "Get it free · Google Play", watch: "Watch trailer",
@@ -628,7 +632,7 @@ const T = {
     bosses: [["The Gravedigger", "Halcyon Graveyard", "#7cff4f"], ["The Veil", "Ghost Fleet", "#4fffd8"], ["Mother Crane", "Abandoned Shipyard", "#ffb34f"],
       ["Jellyfish Queen", "Abyss of Jellyfish", "#c77dff"], ["The Living Cathedral", "Eternal Night", "#9fa8ff"], ["Apep", "Golden Necropolis", "#ffc94f"],
       ["Prism Heart", "Ice Rings", "#8fe8ff"], ["Helios", "Solar Corona", "#ff9a3c"], ["Paradox", "The Rift", "#ff5ce1"], ["Vex Sovereign", "Armada Core", "#ff4f4a"]],
-    trailer: "video/trailer_en.mp4", shot: "shot_en_", hl: "en"
+    trailer: "video/trailer_en.mp4", shot: "loja_en_", hl: "en"
   }
 };
 const ICONS = {
@@ -709,9 +713,9 @@ function render() {
   // recursos
   document.getElementById("feats").innerHTML = L.feats.map((f, i) =>
     `<div class="feat ch reveal${f[3] ? " hot" : ""}" style="transition-delay:${(i % 3) * 90}ms"><div class="ic ch"><svg viewBox="0 0 24 24">${ICONS[f[0]]}</svg></div><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join("");
-  // capturas
-  document.getElementById("shotrail").innerHTML = ["01", "02", "03", "04", "05", "06"].map(n =>
-    `<div class="shot"><img src="img/${L.shot}${n}.webp" alt="" loading="lazy" width="480" height="853"></div>`).join("");
+  // capturas: as mesmas da página da Play Store (docs/loja/imagens/v108)
+  document.getElementById("shotrail").innerHTML = ["01", "02", "03", "04", "05", "06", "07", "08"].map(n =>
+    `<div class="shot"><img src="img/${L.shot}${n}.webp" alt="" loading="lazy" width="720" height="1280"></div>`).join("");
   // trailer
   const tv = document.getElementById("tv");
   if (!tv.src.endsWith(L.trailer)) { tv.src = L.trailer; if (tvVisible) tv.play().catch(() => {}); }
@@ -815,7 +819,7 @@ if (matchMedia("(max-aspect-ratio: 1/1)").matches && !SAVE && !matchMedia("(pref
 }
 
 // setas do carrossel
-document.querySelectorAll(".railnav button").forEach(b => b.onclick = () => { const r = document.getElementById("ships"); r.scrollBy({ left: +b.dataset.dir * (r.querySelector(".ship").offsetWidth + 16) * 2, behavior: "smooth" }); });
+document.querySelectorAll(".railnav button").forEach(b => b.onclick = () => { const r = document.getElementById(b.dataset.rail || "ships"); r.scrollBy({ left: +b.dataset.dir * (r.firstElementChild.offsetWidth + 16) * 2, behavior: "smooth" }); });
 
 // ---------------------------------------------------------------- Vésper digitando
 let qt;
