@@ -1,0 +1,15 @@
+{
+  "promos": [
+    {
+      "id": "natal-2026",
+      "product": "promo_300",
+      "start": "2026-12-25 00:00",
+      "end": "2026-12-31 23:59",
+      "title": {"pt": "OFERTA DE NATAL", "en": "CHRISTMAS DEAL"},
+      "text": {"pt": "O presente do Comando para a frota.", "en": "A gift from Command to the fleet."},
+      "color": "ff4d4d",
+      "fx": "neve",
+      "build_min": 111
+    }
+  ]
+}
