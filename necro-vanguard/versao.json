@@ -1,17 +1,17 @@
 {
-  "latest": 109,
-  "name": "2.8",
+  "latest": 111,
+  "name": "3.0",
   "min": 0,
   "notes": {
     "pt": [
-      "MODO TITÃ: 3 naves contra um chefe gigante, com ranking semanal",
-      "Tela HOJE: ordens do dia, expedições e uma comandante em 7 dias",
-      "Maestria das naves e treinamento de comandantes"
+      "Arsenal reforçado: itens mais fortes e cura automática",
+      "Maestria das naves também com diamantes",
+      "Aviso de ordem do dia cumprida e botão INÍCIO no fim da partida"
     ],
     "en": [
-      "TITAN MODE: 3 ships against a giant boss, with a weekly ranking",
-      "TODAY screen: daily orders, expeditions and a commander in 7 days",
-      "Ship Mastery and commander training"
+      "Stronger Arsenal: more powerful items and automatic healing",
+      "Ship Mastery with diamonds too",
+      "Daily order notice and a HOME button at the end of each match"
     ]
   }
 }
