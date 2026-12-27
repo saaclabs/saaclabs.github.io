@@ -1,17 +1,17 @@
 {
-  "latest": 111,
-  "name": "3.0",
+  "latest": 112,
+  "name": "3.1",
   "min": 0,
   "notes": {
     "pt": [
-      "Arsenal reforçado: itens mais fortes e cura automática",
-      "Maestria das naves também com diamantes",
-      "Aviso de ordem do dia cumprida e botão INÍCIO no fim da partida"
+      "Os 10 chefes refeitos, com lutas e apresentações novas",
+      "Arsenal dentro da fase e Perfil novo",
+      "Correções no tutorial e no Modo Titã"
     ],
     "en": [
-      "Stronger Arsenal: more powerful items and automatic healing",
-      "Ship Mastery with diamonds too",
-      "Daily order notice and a HOME button at the end of each match"
+      "All 10 bosses rebuilt, with new fights and intros",
+      "Arsenal inside the stage and a new Profile",
+      "Fixes to the tutorial and Titan Mode"
     ]
   }
 }
