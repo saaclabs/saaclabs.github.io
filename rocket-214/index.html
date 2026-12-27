@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rocket 214 · Da plataforma aos buracos negros, com um dedo</title>
+<meta name="description" content="Lance o foguete, controle o calor do motor, solte os estágios na hora certa e vá da Lua aos buracos negros. Jogo grátis para Android, em breve no Google Play.">
+<meta name="theme-color" content="#070a12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rocket 214">
+<meta property="og:description" content="213 lançamentos falharam. O próximo é seu. Em breve no Google Play.">
+<meta property="og:image" content="https://saaclabs.github.io/rocket-214/img/og.jpg">
+<meta property="og:url" content="https://saaclabs.github.io/rocket-214/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://saaclabs.github.io/rocket-214/">
+<link rel="icon" href="img/icone.png">
+<link rel="apple-touch-icon" href="img/icone.png">
+<link rel="preload" as="font" href="../fonts/Archivo.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/oficina.webp">
+<script>
+  (function () {
+    var s = null;
+    try { s = localStorage.getItem("nv_lang") || localStorage.getItem("lang"); } catch (e) {}
+    if (s ? s === "en" : !/^pt/i.test(navigator.language || "pt")) { document.documentElement.className = "en"; document.documentElement.lang = "en"; }
+  })();
+</script>
+<style>
+@font-face { font-family: Archivo; src: url(../fonts/Archivo.woff2) format("woff2"); font-weight: 400 900; font-stretch: 100% 125%; font-display: swap; }
+@font-face { font-family: Orbitron; src: url(../fonts/Orbitron.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+:root { --bg: #070a12; --up: #0f1522; --w: #f3efe6; --dim: #a7afbf; --fire: #ff9a2e; --pad: clamp(20px, 5vw, 84px); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--w); font: 400 17px/1.6 Archivo, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+html:not(.en) .en, html.en .pt { display: none !important; }
+a { color: inherit; } img { display: block; max-width: 100%; height: auto; }
+h1, h2, p { margin: 0; }
+h2 { font-weight: 800; font-stretch: 125%; letter-spacing: -.02em; line-height: 1.04; font-size: clamp(30px, 4.6vw, 60px); text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--fire); outline-offset: 3px; }
+.top { position: absolute; inset: 0 0 auto; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 18px var(--pad); }
+.top a { text-decoration: none; font: 800 14px Orbitron, sans-serif; letter-spacing: .12em; padding: 10px 0; text-shadow: 0 1px 8px #000; }
+.lang { font: 700 14px Archivo, sans-serif; color: inherit; min-width: 46px; height: 44px; border: 0; border-radius: 4px; background: rgba(7,10,18,.6); box-shadow: inset 0 0 0 1.5px rgba(243,239,230,.4); cursor: pointer; }
+
+.hero { position: relative; min-height: 100svh; display: grid; align-items: end; overflow: hidden; }
+.hero .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,10,18,.35), transparent 26%, transparent 38%, rgba(7,10,18,.86) 72%, var(--bg)); }
+.hero .in { position: relative; z-index: 2; padding: 0 var(--pad) clamp(40px, 8svh, 88px); max-width: 780px; }
+.hero .logo { width: min(430px, 74vw); margin-left: -8px; }
+.hero h1 { font-weight: 700; font-stretch: 112%; font-size: clamp(22px, 3vw, 34px); line-height: 1.2; margin: 18px 0 10px; text-wrap: balance; }
+.hero p { color: #d6d9e0; max-width: 540px; }
+.soon { display: inline-flex; align-items: center; min-height: 54px; margin-top: 24px; padding: 0 24px; border-radius: 4px; background: var(--fire); color: #1d0f00; font-weight: 800; font-stretch: 112%; }
+@media (min-width: 900px) {
+  .hero .art { left: auto; width: 56%; -webkit-mask: linear-gradient(90deg, transparent, #000 32%); mask: linear-gradient(90deg, transparent, #000 32%); }
+  .hero { align-items: center; } .hero .in { padding-bottom: 0; }
+  .hero::after { background: linear-gradient(180deg, transparent 72%, var(--bg)); }
+}
+
+.tries { display: grid; gap: 34px; padding: clamp(70px, 10vw, 150px) var(--pad); align-items: center; }
+.tries p { color: var(--dim); max-width: 520px; margin-top: 18px; }
+.tries img { width: 100%; max-height: 78vh; object-fit: cover; border-radius: 6px; }
+@media (min-width: 900px) { .tries { grid-template-columns: 1fr 1fr; gap: 7vw; } .tries.flip img { order: -1; } }
+
+.shots h2 { padding: 0 var(--pad); }
+.rail { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; padding: 30px var(--pad) 22px; scroll-padding: 0 var(--pad); scrollbar-color: #35415a transparent; }
+.rail img { flex: none; width: min(270px, 68vw); aspect-ratio: 9/16; border-radius: 10px; scroll-snap-align: start; }
+
+.how { padding: clamp(70px, 10vw, 150px) var(--pad); display: grid; gap: 40px clamp(30px, 6vw, 96px); }
+@media (min-width: 800px) { .how { grid-template-columns: 1fr 1fr; } }
+.how h3 { margin: 0 0 6px; font-weight: 750; font-stretch: 115%; font-size: 23px; line-height: 1.2; }
+.how div { border-top: 2px solid var(--fire); padding-top: 18px; }
+.how p { color: var(--dim); max-width: 520px; }
+
+footer { background: var(--up); padding: 34px var(--pad); display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 15px; color: var(--dim); }
+footer a { padding: 8px 0; } footer a:hover { color: var(--w); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="top"><a href="../">SAAC LABS</a><button class="lang" type="button" id="lang"><span class="pt" aria-label="Switch to English">EN</span><span class="en" aria-label="Mudar para português">PT</span></button></header>
+
+<section class="hero">
+  <img class="art" src="img/oficina.webp" width="1024" height="1536" alt="">
+  <div class="in">
+    <img class="logo" src="img/logo.webp" alt="Rocket 214">
+    <h1><span class="pt">213 lançamentos falharam. O próximo é seu.</span><span class="en">213 launches failed. The next one is yours.</span></h1>
+    <p><span class="pt">Um jogo de voo espacial grátis, para jogar com um dedo: segure para queimar, solte antes de superaquecer e vá da plataforma até os buracos negros.</span><span class="en">A free one-finger space flight game: hold to burn, let go before it overheats, and climb from the launch pad all the way to black holes.</span></p>
+    <span class="soon"><span class="pt">Em breve no Google Play</span><span class="en">Coming soon to Google Play</span></span>
+  </div>
+</section>
+
+<section class="tries">
+  <div>
+    <h2><span class="pt">Cada voo paga o próximo</span><span class="en">Every flight pays for the next one</span></h2>
+    <p><span class="pt">Você começa com um tubo de metal que mal sai do chão. Cada tentativa rende células, cada peça nova muda o foguete de verdade, e o risco na parede fica um pouco mais perto da Lua.</span><span class="en">You start with a metal tube that barely leaves the ground. Every attempt earns cells, every new part really changes the rocket, and each mark on the wall gets a little closer to the Moon.</span></p>
+  </div>
+  <img src="img/muro.webp" width="900" height="1350" loading="lazy" alt="">
+</section>
+
+<section class="shots">
+  <h2><span class="pt">Da Terra até onde a luz não volta</span><span class="en">From Earth to where light can't escape</span></h2>
+  <div class="rail" id="rail" tabindex="0" role="region"></div>
+</section>
+
+<section class="how">
+  <div><h3><span class="pt">Um dedo, uma decisão por segundo</span><span class="en">One finger, one decision a second</span></h3><p><span class="pt">O motor esquenta enquanto queima. Solte no dourado e o foguete ganha um tranco; passe do ponto e ele trava.</span><span class="en">The engine heats up as it burns. Let go on the gold and the rocket gets a kick; push too far and it locks up.</span></p></div>
+  <div><h3><span class="pt">Oito mundos, e depois o universo</span><span class="en">Eight worlds, then the universe</span></h3><p><span class="pt">Lua, Vênus, Marte, Mercúrio, Júpiter, Saturno, Urano e Netuno. Passou de Netuno, a viagem segue por Andrômeda, quasares e buracos negros.</span><span class="en">The Moon, Venus, Mars, Mercury, Jupiter, Saturn, Uranus and Neptune. Past Neptune the journey goes on through Andromeda, quasars and black holes.</span></p></div>
+  <div><h3><span class="pt">Um ranking de distância</span><span class="en">A distance ranking</span></h3><p><span class="pt">No fim de cada voo você vê quem está logo à frente e quantas posições subiu. O nome é sorteado no dado: ninguém precisa dar o seu.</span><span class="en">After every flight you see who is just ahead and how many places you climbed. Names are drawn by a die roll, so nobody has to give theirs.</span></p></div>
+  <div><h3><span class="pt">Anúncio só quando você quiser</span><span class="en">Ads only when you want them</span></h3><p><span class="pt">Assista para dobrar o prêmio ou reabastecer no ar, ou ignore. Os foguetes exclusivos mudam a aparência e o som, nunca a força.</span><span class="en">Watch one to double your reward or refuel in midair, or skip them. Exclusive rockets change the looks and sound, never the power.</span></p></div>
+</section>
+
+<footer>
+  <a href="../"><span class="pt">Saac Labs</span><span class="en">Saac Labs</span></a>
+  <a href="../privacidade.html"><span class="pt">Privacidade</span><span class="en">Privacy</span></a>
+  <a href="../termos.html"><span class="pt">Termos</span><span class="en">Terms</span></a>
+  <a href="mailto:saaclabs.contato@gmail.com">saaclabs.contato@gmail.com</a>
+</footer>
+<script>
+var A = { pt: ["Chegando à Lua", "Buraco negro", "Soltando o estágio na aurora", "Pouso na Lua", "Foguete Unicórnio", "Hangar", "Mapa do sistema solar", "Andrômeda"],
+          en: ["Reaching the Moon", "Black hole", "Dropping the stage in the aurora", "Landing on the Moon", "Unicorn rocket", "Hangar", "Solar system map", "Andromeda"] };
+function draw() {
+  var l = document.documentElement.classList.contains("en") ? "en" : "pt", r = document.getElementById("rail");
+  r.setAttribute("aria-label", l === "en" ? "Game screenshots" : "Imagens do jogo");
+  r.innerHTML = A[l].map(function (t, i) { return '<img src="img/' + l + "_0" + (i + 1) + '.webp" width="560" height="996" loading="lazy" alt="' + t + '">'; }).join("");
+}
+document.getElementById("lang").onclick = function () {
+  var en = document.documentElement.classList.toggle("en"); document.documentElement.lang = en ? "en" : "pt-BR";
+  try { localStorage.setItem("nv_lang", en ? "en" : "pt"); } catch (e) {}
+  draw();
+};
+draw();
+</script>
+</body>
+</html>
