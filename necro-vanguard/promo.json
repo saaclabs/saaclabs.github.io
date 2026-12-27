@@ -11,5 +11,6 @@
       "fx": "neve",
       "build_min": 111
     }
-  ]
+  ],
+  "videos": {"pay": [2, 3], "start": "2026-12-27 00:00", "end": "", "build_min": 112}
 }
