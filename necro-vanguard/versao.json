@@ -1,17 +1,17 @@
 {
-  "latest": 112,
-  "name": "3.1",
+  "latest": 114,
+  "name": "3.3",
   "min": 0,
   "notes": {
     "pt": [
-      "Os 10 chefes refeitos, com lutas e apresentações novas",
-      "Arsenal dentro da fase e Perfil novo",
-      "Correções no tutorial e no Modo Titã"
+      "Soberano Vex e Paradoxo redesenhados, mais ameaçadores",
+      "Corrigido: o jogo podia fechar nas lutas de chefe",
+      "Modo Titã: passagem para as três naves no mergulho final"
     ],
     "en": [
-      "All 10 bosses rebuilt, with new fights and intros",
-      "Arsenal inside the stage and a new Profile",
-      "Fixes to the tutorial and Titan Mode"
+      "Vex Sovereign and Paradox redesigned, more menacing",
+      "Fixed: the game could close during boss fights",
+      "Titan Mode: room for all three ships in the final dive"
     ]
   }
 }
