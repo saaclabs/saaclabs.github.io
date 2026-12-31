@@ -1,0 +1,9 @@
+{
+  "latest": 5,
+  "name": "0.5",
+  "min": 0,
+  "notes": {
+    "pt": ["Ranking: ao denunciar um nome, ele some da sua lista na hora."],
+    "en": ["Ranking: when you report a name, it disappears from your list right away."]
+  }
+}
