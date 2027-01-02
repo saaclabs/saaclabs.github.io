@@ -1,17 +1,17 @@
 {
-  "latest": 6,
-  "name": "0.6",
+  "latest": 7,
+  "name": "0.7",
   "min": 0,
   "notes": {
     "pt": [
-      "Manobras no ar: no salto, toque no freio para girar.",
-      "Rampas em quase todas as pistas, muitas por cima de buracos.",
-      "Três motos novas na loja, que também correm contra você."
+      "Pit stop: do mundo 2 em diante, abasteça a equipe. O primeiro é por conta da casa.",
+      "Teste um carro da loja numa corrida antes de comprar.",
+      "Botão para a próxima pista e escolha do lado dos controles."
     ],
     "en": [
-      "Air tricks: in a jump, tap the brake to spin.",
-      "Ramps on almost every track, many of them over a gap.",
-      "Three new bikes in the shop, and they race against you too."
+      "Pit stop: from world 2 on, refuel your team. The first one is on the house.",
+      "Test drive a shop car in a race before you buy.",
+      "Next track button, and pick the side for your controls."
     ]
   }
 }
