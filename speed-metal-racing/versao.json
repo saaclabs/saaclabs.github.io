@@ -1,9 +1,17 @@
 {
-  "latest": 5,
-  "name": "0.5",
+  "latest": 6,
+  "name": "0.6",
   "min": 0,
   "notes": {
-    "pt": ["Ranking: ao denunciar um nome, ele some da sua lista na hora."],
-    "en": ["Ranking: when you report a name, it disappears from your list right away."]
+    "pt": [
+      "Manobras no ar: no salto, toque no freio para girar.",
+      "Rampas em quase todas as pistas, muitas por cima de buracos.",
+      "Três motos novas na loja, que também correm contra você."
+    ],
+    "en": [
+      "Air tricks: in a jump, tap the brake to spin.",
+      "Ramps on almost every track, many of them over a gap.",
+      "Three new bikes in the shop, and they race against you too."
+    ]
   }
 }
